@@ -444,11 +444,9 @@
     let currentModalEvent = null;
     let hourlyWeatherCache = null;
 
-    function getNaverMapSearchUrl(placeName, areaHint = "제주") {
+    function getNaverMapSearchUrl(placeName) {
       const cleanName = String(placeName || "").trim();
-      const cleanArea = String(areaHint || "제주").split("/")[0].trim();
-      const query = cleanName.includes("제주") ? cleanName : `제주 ${cleanArea} ${cleanName}`.replace(/\s+/g, " ").trim();
-      return `https://map.naver.com/v5/search/${encodeURIComponent(query)}`;
+      return `https://map.naver.com/v5/search/${encodeURIComponent(cleanName)}`;
     }
 
     function parseCandidatePlaces(rawText) {
