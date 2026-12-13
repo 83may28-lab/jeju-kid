@@ -2,12 +2,11 @@ import os
 import json
 import urllib.request
 import urllib.parse
-from datetime import datetime, timedelta
+from datetime import datetime
 
 API_KEY = os.environ.get("TOUR_API_KEY", "").strip()
 OUTPUT_FILE = "events.json"
 
-# 지역별 기본 추천 맛집/코스 템플릿 (7세 아들 & 2세 딸 동반 대응)
 AREA_DINING = {
     "제주시": {
         "spot7": "연동 우진해장국 또는 올래국수",
@@ -71,23 +70,23 @@ def format_date(raw: str) -> str:
     return raw
 
 
-def fetch_tour_api() -> list:
-    if not API_KEY:
-        print("TOUR_API_KEY가 설정되지 않아 수집을 건너뜁니다.")
-        return []
+def normalize_service_key(key: str) -> str:
+    # 이미 %가 포함된 인코딩 키면 그대로 쓰고, 아니면 URL 인코딩
+    if "%" in key:
+        return key
+    return urllib.parse.quote(key, safe="")
 
-    today_str = datetime.now().strftime("%Y%m%d")
-    # Decoding/Encoding 키 모두 대응
-    encoded_key = API_KEY if "%" in API_KEY else urllib.parse.quote(API_KEY, safe="")
+
+def fetch_from_endpoint(service_name: str, encoded_key: str, today_str: str) -> list:
     url = (
-        f"https://apis.data.go.kr/B551011/KorService1/searchFestival1"
+        f"https://apis.data.go.kr/B551011/{service_name}/searchFestival1"
         f"?serviceKey={encoded_key}&numOfRows=60&pageNo=1&MobileOS=ETC&MobileApp=JejuKids"
         f"&_type=json&listYN=Y&arrange=A&areaCode=39&eventStartDate={today_str}"
     )
-
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        raw_text = resp.read().decode("utf-8", errors="replace")
+        data = json.loads(raw_text)
 
     items = (
         data.get("response", {})
@@ -127,9 +126,28 @@ def fetch_tour_api() -> list:
             "address": addr,
             "isSeasonal": True,
             "dining": dining,
-            "source": "한국관광공사 TourAPI 자동수집",
+            "source": f"한국관광공사 {service_name} 자동수집",
         })
     return results
+
+
+def fetch_tour_api() -> list:
+    if not API_KEY:
+        print("TOUR_API_KEY가 비어 있어 기본 데이터만 유지합니다.")
+        return []
+
+    encoded_key = normalize_service_key(API_KEY)
+    today_str = datetime.now().strftime("%Y%m%d")
+
+    for svc in ["KorService1", "KorService2"]:
+        try:
+            items = fetch_from_endpoint(svc, encoded_key, today_str)
+            print(f"{svc} 조회 성공: {len(items)}건")
+            return items
+        except Exception as e:
+            print(f"{svc} 호출 실패: {e}")
+
+    return []
 
 
 def main():
@@ -141,7 +159,7 @@ def main():
     }
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"events.json 업데이트 완료: {len(fetched)}건")
+    print(f"events.json 저장 완료: {len(fetched)}건")
 
 
 if __name__ == "__main__":
