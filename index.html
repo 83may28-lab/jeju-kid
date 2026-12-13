@@ -724,167 +724,764 @@
                 ${badgeIndoor}
                 ${badgeSeasonal}
               </div>
-              <span class="text-[11px] font-semibold text-stone-400 shrink-0">${ev.area}</span>
+            <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>제주 키즈 나들이</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FFF9F2;
+      color: #2D241E;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 16px rgba(234, 118, 38, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .naver-map-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 4px 6px 2px 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .naver-map-chip:hover {
+      background: #dcfce7;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <div class="max-w-md mx-auto px-4 pt-4">
+    <!-- 상단 헤더 카드 -->
+    <header class="bg-white rounded-3xl p-4 card-shadow border border-orange-100 mb-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-2xl shadow-sm shrink-0">
+            🍊
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-lg font-extrabold tracking-tight text-stone-800">제주 키즈 나들이</h1>
+              <span id="weatherBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-100">
+                🌤️ 제주시 불러오는 중...
+              </span>
             </div>
+            <p id="subtitleText" class="text-xs text-stone-500 mt-0.5 font-medium">👦 7살 아들과 함께하는 제주 나들이</p>
+          </div>
+        </div>
 
-            <h2 class="text-[15px] font-extrabold text-stone-900 leading-snug">${ev.title}</h2>
-            <p class="text-xs text-stone-500 mt-1 line-clamp-2">${ev.subtitle}</p>
+        <!-- 2살 딸 토글 -->
+        <button id="toddlerToggle" type="button" onclick="toggleToddler()"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-stone-100 border-stone-200 text-stone-600">
+          <span>👶 2살 딸도 같이</span>
+          <span id="toddlerState" class="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-300 text-white">OFF</span>
+        </button>
+      </div>
 
-            <div class="mt-3 space-y-1 text-xs text-stone-600">
-              <p>📅 <span class="font-semibold">${ev.startDate} ~ ${ev.endDate}</span> (${ev.hours})</p>
-              <p>🎟️ ${ev.price}</p>
-              <div class="flex items-center justify-between gap-2">
-                <p class="truncate">📍 ${ev.address}</p>
-                <button type="button" onclick="copyAddress(event, '${ev.address}')"
-                  class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[11px] font-semibold shrink-0 hover:bg-orange-100">
-                  주소복사
-                </button>
-              </div>
-            </div>
+      <!-- 검색창 + AI 찾기 + 업데이트 버튼 -->
+      <div class="mt-3 flex gap-1.5">
+        <div class="relative flex-1">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔍</span>
+          <input id="searchInput" type="text" placeholder="행사·장소 검색 (예: 지브리, 동백, 팝업)"
+            oninput="renderEvents()"
+            class="w-full pl-8 pr-3 py-2.5 rounded-2xl bg-orange-50/60 border border-orange-100 text-xs font-medium text-stone-700 placeholder-stone-400 focus:outline-none focus:border-orange-400" />
+        </div>
+        <button type="button" onclick="runAiSearch()"
+          class="px-3 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0">
+          ✨ AI 찾기
+        </button>
+        <button id="syncBtn" type="button" onclick="syncLatestEvents(true)"
+          class="px-2.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold active:scale-95 transition shrink-0"
+          title="GitHub 자동수집 최신 행사 불러오기">
+          🔄 업데이트
+        </button>
+      </div>
 
-            <div class="mt-3 pt-2.5 border-t border-orange-50 flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-700">${kidTag}</span>
-              <span class="text-xs font-extrabold text-orange-600">출발시간·실시간날씨 코스 &gt;</span>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+      <!-- 최신 업데이트 상태 표시바 -->
+      <div class="mt-2 flex items-center justify-between text-[11px] text-stone-400 px-1">
+        <span id="syncStatusText">기본 내장 데이터 준비됨</span>
+        <button type="button" onclick="resetCustomEvents()" class="underline hover:text-orange-600">추가목록 초기화</button>
+      </div>
 
-    // 모달 열기 & 출발시간별 날씨·코스 계산
-    function openCourseModal(ev) {
-      currentModalEvent = ev;
-      document.getElementById("modalCategoryBadge").textContent = `${ev.category} · ${ev.indoor ? "실내" : "야외"} · ${ev.area}`;
-      document.getElementById("modalTitle").textContent = ev.title;
-      document.getElementById("modalAddress").textContent = ev.address;
-      document.getElementById("modalKidModeTag").textContent = withToddler ? "👦 7세 + 👶 2세 동반 기준" : "👦 7세 아들 기준";
-      document.getElementById("courseModal").classList.remove("hidden");
-      updateCoursePlan();
-    }
+      <!-- AI 찾기 후보 선택 영역 -->
+      <div id="aiCandidateBox" class="hidden mt-3 p-3 rounded-2xl bg-amber-50/90 border border-amber-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-amber-900">✨ AI 검색 후보 (선택하면 아래 목록에 추가됩니다)</span>
+          <button type="button" onclick="closeAiBox()" class="text-xs text-stone-400 hover:text-stone-700">닫기 ✕</button>
+        </div>
+        <div id="aiCandidateList" class="space-y-2"></div>
+      </div>
 
-    function closeCourseModal() {
-      document.getElementById("courseModal").classList.add("hidden");
-    }
+      <!-- 빠른 날짜 선택 + 달력 접기 -->
+      <div class="mt-3 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="btnToday" type="button" onclick="selectQuickDate('today')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-stone-800 text-white transition">
+            오늘
+          </button>
+          <button id="btnWeekend" type="button" onclick="selectQuickDate('weekend')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition">
+            이번 주말
+          </button>
+          <button id="btnAllDates" type="button" onclick="selectQuickDate('all')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition">
+            전체 일정
+          </button>
+        </div>
+        <button id="toggleCalBtn" type="button" onclick="toggleCalendar()"
+          class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+          📅 달력 접기
+        </button>
+      </div>
 
-    function setDepartureTime(t) {
-      document.getElementById("customTimeInput").value = t;
-      updateCoursePlan();
-    }
+      <!-- 미니 달력 -->
+      <div id="calendarSection" class="mt-3 p-3 rounded-2xl bg-[#FFFDF9] border border-orange-100">
+        <div class="flex items-center justify-between mb-2">
+          <button type="button" onclick="changeMonth(-1)" class="w-7 h-7 rounded-full hover:bg-orange-100 text-stone-600 font-bold text-sm">&lt;</button>
+          <span id="calMonthLabel" class="text-sm font-extrabold text-stone-800">2026년 12월</span>
+          <button type="button" onclick="changeMonth(1)" class="w-7 h-7 rounded-full hover:bg-orange-100 text-stone-600 font-bold text-sm">&gt;</button>
+        </div>
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold mb-1">
+          <span class="text-rose-500">일</span>
+          <span class="text-stone-500">월</span>
+          <span class="text-stone-500">화</span>
+          <span class="text-stone-500">수</span>
+          <span class="text-stone-500">목</span>
+          <span class="text-stone-500">금</span>
+          <span class="text-sky-600">토</span>
+        </div>
+        <div id="calDaysGrid" class="grid grid-cols-7 gap-y-1 text-center"></div>
+      </div>
 
-    function getWeatherForHour(hourNum) {
-      const targetStr = `${toDateStr(selectedDate)}T${String(hourNum).padStart(2, "0")}:00`;
-      if (hourlyWeatherCache && Array.isArray(hourlyWeatherCache.time)) {
-        const idx = hourlyWeatherCache.time.indexOf(targetStr);
-        if (idx !== -1) {
-          const temp = Math.round(hourlyWeatherCache.temperature_2m[idx]);
-          const pop = hourlyWeatherCache.precipitation_probability[idx] ?? 10;
-          const code = hourlyWeatherCache.weathercode[idx];
-          const info = interpretWeatherCode(code);
-          return { temp, pop, ...info };
+      <!-- 카테고리 필터 -->
+      <div class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-cat="전체" onclick="selectCategory('전체')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0">전체</button>
+        <button data-cat="체험/과학" onclick="selectCategory('체험/과학')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">체험/과학</button>
+        <button data-cat="전시/박물관" onclick="selectCategory('전시/박물관')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">전시/박물관</button>
+        <button data-cat="자연/축제" onclick="selectCategory('자연/축제')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">자연/축제</button>
+        <button data-cat="실내" onclick="selectCategory('실내')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-sky-700 border border-sky-100 shrink-0">☔ 실내(우천·강풍)</button>
+      </div>
+    </header>
+
+    <!-- 결과 카운트 & 무료 필터 -->
+    <div class="flex items-center justify-between px-1 mb-2.5">
+      <div class="flex items-center gap-2">
+        <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800">추천 행사 0건</span>
+        <span id="dateBasisBadge" class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold">기준일</span>
+      </div>
+      <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 cursor-pointer">
+        <input id="freeOnlyCheck" type="checkbox" onchange="renderEvents()" class="rounded text-orange-500 focus:ring-orange-400" />
+        <span>무료 입장만</span>
+      </label>
+    </div>
+
+    <!-- 행사 카드 리스트 -->
+    <main id="eventList" class="space-y-3"></main>
+  </div>
+
+  <!-- 출발시간·실시간날씨 코스 모달 -->
+  <div id="courseModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FFFDF9] w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-orange-100">
+      <div class="flex items-start justify-between gap-2 pb-3 border-b border-orange-100">
+        <div>
+          <span id="modalCategoryBadge" class="inline-block px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold mb-1">카테고리</span>
+          <h2 id="modalTitle" class="text-base font-extrabold text-stone-800 leading-snug">행사명</h2>
+          <p id="modalAddress" class="text-xs text-stone-500 mt-0.5">주소</p>
+        </div>
+        <button type="button" onclick="closeCourseModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-500 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- 출발 시간 선택 -->
+      <div class="mt-4">
+        <label class="block text-xs font-extrabold text-stone-700 mb-2">⏰ 출발 시간 선택 (선택한 시간 기준 날씨·동선 자동 계산)</label>
+        <div class="grid grid-cols-4 gap-1.5 mb-2">
+          <button type="button" onclick="setDepartureTime('09:30')" class="time-preset py-2 rounded-xl text-xs font-bold bg-orange-50 border border-orange-200 text-stone-700">09:30 오전</button>
+          <button type="button" onclick="setDepartureTime('11:00')" class="time-preset py-2 rounded-xl text-xs font-bold bg-orange-50 border border-orange-200 text-stone-700">11:00 점심전</button>
+          <button type="button" onclick="setDepartureTime('13:30')" class="time-preset py-2 rounded-xl text-xs font-bold bg-orange-50 border border-orange-200 text-stone-700">13:30 오후</button>
+          <button type="button" onclick="setDepartureTime('15:30')" class="time-preset py-2 rounded-xl text-xs font-bold bg-orange-50 border border-orange-200 text-stone-700">15:30 늦오후</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-stone-500">직접 시간 선택:</span>
+          <input id="customTimeInput" type="time" value="10:30" onchange="updateCoursePlan()"
+            class="px-3 py-1.5 rounded-xl border border-orange-200 bg-white text-xs font-bold text-stone-800" />
+        </div>
+      </div>
+
+      <!-- 출발 시간대 맞춤 날씨 박스 -->
+      <div id="modalWeatherBox" class="mt-4 p-3.5 rounded-2xl bg-sky-50 border border-sky-100"></div>
+
+      <!-- 맞춤 코스 + 가게명 & 추천음식 -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-extrabold text-stone-800">🗺️ 출발시간·날씨 맞춤 추천 코스 (가게명·추천음식)</h3>
+          <span id="modalKidModeTag" class="text-[11px] font-bold text-orange-600">👦 7세 기준</span>
+        </div>
+        <div id="modalTimeline" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 기본 내장 행사 데이터 (기간 한정 기획전·특별전·시즌 행사 우선)
+    const BASE_EVENTS = [
+      {
+        id: "ghibli-donghwa",
+        title: "스튜디오 지브리展 in Jeju (제주동화마을)",
+        subtitle: "토토로·센과 치히로 등 지브리 명장면 포토존 & 도토리숲 굿즈",
+        category: "전시/박물관",
+        indoor: true,
+        area: "구좌/성산",
+        startDate: "2026-07-11",
+        endDate: "2027-07-11",
+        hours: "09:30 - 18:00 (연중무휴)",
+        closedDays: [],
+        price: "어린이(7세) 12,000원 / 성인 15,000원 (24개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 제주시 구좌읍 비자림로 1183 (제주동화마을)",
+        isSeasonal: true,
+        dining: {
+          spot7: "송당무밭 또는 구좌읍 평대리 수제돈까스",
+          food7: "흑돼지 등심돈까스, 제주 당근주스",
+          spot2: "동화마을 인근 아기의자 구비 보말칼국수·죽 전문점",
+          food2: "전복죽(순한맛), 보말칼국수 면 건져주기"
+        }
+      },
+      {
+        id: "hueree-camellia",
+        title: "휴애리 자연생활공원 겨울 동백축제 & 감귤·동물체험",
+        subtitle: "활짝 핀 붉은 동백꽃 정원과 아기 흑돼지 쇼, 토끼·염소 먹이주기, 겨울 감귤따기 체험",
+        category: "자연/축제",
+        indoor: false,
+        area: "남원/표선",
+        startDate: "2026-11-14",
+        endDate: "2027-01-31",
+        hours: "09:00 - 18:00",
+        closedDays: [],
+        price: "어린이(7세) 11,000원 / 성인 13,000원 (24개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 남원읍 신례동로 256",
+        isSeasonal: true,
+        dining: {
+          spot7: "공천포식당 또는 남원읍 해물칼국수 전문점",
+          food7: "한치물회(아이용 국수사리), 보말칼국수",
+          spot2: "남원읍 큰엉 인근 가족 한식당(좌식/아기의자)",
+          food2: "맑은 갈비탕, 계란찜, 흰밥"
+        }
+      },
+      {
+        id: "camellia-hill-winter",
+        title: "카멜리아힐 겨울 애기동백 시즌 & 온실 식물원",
+        subtitle: "비바람 피할 수 있는 유리온실 동백 전시와 숲속 포토스팟 산책",
+        category: "자연/축제",
+        indoor: false,
+        area: "서귀포/중문",
+        startDate: "2026-12-01",
+        endDate: "2027-02-28",
+        hours: "08:30 - 18:00",
+        closedDays: [],
+        price: "어린이(7세) 8,000원 / 성인 10,000원 (36개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 안덕면 병악로 166",
+        isSeasonal: true,
+        dining: {
+          spot7: "안덕 창천삼거리춘자멸치국수 또는 흑돼지돈까스",
+          food7: "멸치국수, 수제 흑돼지돈까스",
+          spot2: "중문색달해변 인근 전복죽·한식당",
+          food2: "전복야채죽, 아기 된장국 정식"
+        }
+      },
+      {
+        id: "starlight-winter",
+        title: "제주별빛누리공원 겨울 별자리 관측 & 4D 입체영상관",
+        subtitle: "7살 아이 눈높이 겨울철 별자리 해설과 의자가 움직이는 4D 우주 입체영상, 대형 망원경 관측",
+        category: "체험/과학",
+        indoor: true,
+        area: "제주시",
+        startDate: "2026-01-01",
+        endDate: "2027-12-31",
+        hours: "14:00 - 22:00 (매주 월요일 휴관)",
+        closedDays: [1],
+        price: "어린이(7세) 2,000원 / 성인 5,000원 (제주도민 50% 할인)",
+        isFree: false,
+        address: "제주특별자치도 제주시 선돌목동길 60",
+        isSeasonal: false,
+        dining: {
+          spot7: "아라동 수제돈까스 또는 연북로 고기국수 전문점",
+          food7: "고기국수, 왕돈까스",
+          spot2: "아라동 키즈친화 한식·곰탕 전문점",
+          food2: "맑은 소고기곰탕, 계란말이"
+        }
+      },
+      {
+        id: "jam-aviation",
+        title: "제주항공우주박물관(JAM) 비행기·우주 탐험 체험전",
+        subtitle: "실제 전투기와 수송기 20여 대가 실내에 전시된 아시아 최대 규모 항공·우주 테마 박물관",
+        category: "체험/과학",
+        indoor: true,
+        area: "서귀포/중문",
+        startDate: "2026-01-01",
+        endDate: "2027-12-31",
+        hours: "09:00 - 18:00 (매월 세 번째 월요일 휴관)",
+        closedDays: [],
+        price: "어린이(7세) 8,000원 / 성인 10,000원 (36개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 안덕면 녹차분재로 218",
+        isSeasonal: false,
+        dining: {
+          spot7: "오설록 티뮤지엄 인근 수제버거·돈까스 식당",
+          food7: "제주 흑돼지 돈까스, 감자튀김",
+          spot2: "신화월드 내 키즈 프렌들리 한식·우동 전문점",
+          food2: "가쓰오 우동, 아기 주먹밥"
+        }
+      },
+      {
+        id: "folklore-museum-free",
+        title: "제주민속자연사박물관 & 어린이 체험관",
+        subtitle: "제주 화산섬 형성과 해양 생물 실물 표본, 7세 아이 호기심 자극하는 무료 실내 전시",
+        category: "전시/박물관",
+        indoor: true,
+        area: "제주시",
+        startDate: "2026-01-01",
+        endDate: "2027-12-31",
+        hours: "09:00 - 18:00 (매주 월요일 휴관)",
+        closedDays: [1],
+        price: "도민·어린이 무료 / 일반 성인 2,000원",
+        isFree: true,
+        address: "제주특별자치도 제주시 삼성로 40",
+        isSeasonal: false,
+        dining: {
+          spot7: "제주시청·일도이동 고기국수 거리(올래국수/자매국수 스타일)",
+          food7: "고기국수, 비빔국수(순한양념)",
+          spot2: "삼성혈 인근 전복죽·한식당",
+          food2: "전복죽, 구운 고등어 백반"
         }
       }
-      return { temp: hourNum < 11 ? 11 : 14, pop: 20, icon: "⛅", label: "선선한 제주 날씨", isRain: false };
+    ];
+
+    // AI 찾기 추가 후보 풀 (검색 후 선택해 목록에 추가 가능)
+    const AI_EXTRA_CANDIDATES = [
+      {
+        id: "ai-ghibli-popup",
+        title: "스튜디오 지브리 도토리숲 특별 팝업 & 포토존",
+        subtitle: "이웃집 토토로 고양이 버스 & 지브리 캐릭터 굿즈 한정 판매",
+        category: "전시/박물관",
+        indoor: true,
+        area: "구좌/성산",
+        startDate: "2026-07-11",
+        endDate: "2027-07-11",
+        hours: "10:00 - 18:00",
+        closedDays: [],
+        price: "무료 입장 (굿즈 별도)",
+        isFree: true,
+        address: "제주특별자치도 제주시 구좌읍 비자림로 1183",
+        isSeasonal: true,
+        dining: {
+          spot7: "송당리 수제함박스테이크 전문점",
+          food7: "제주 흑돼지 함박스테이크, 콘스프",
+          spot2: "구좌읍 세화리 아기동반 칼국수·죽 식당",
+          food2: "보말죽, 계란찜"
+        }
+      },
+      {
+        id: "ai-bunker-light",
+        title: "빛의 벙커 미디어아트 기획전 (성산)",
+        subtitle: "거대한 벙커 벽면 전체에 펼쳐지는 몰입형 명화 빛과 음악 전시",
+        category: "전시/박물관",
+        indoor: true,
+        area: "구좌/성산",
+        startDate: "2026-10-01",
+        endDate: "2027-05-31",
+        hours: "10:00 - 18:20",
+        closedDays: [],
+        price: "어린이(7세) 11,000원 / 성인 19,000원 (36개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17",
+        isSeasonal: true,
+        dining: {
+          spot7: "성산 고성리 갈치조림·구이 전문점",
+          food7: "통갈치구이(가시 발라먹기 좋음), 성게미역국",
+          spot2: "성산일출봉 인근 전복죽 전문점",
+          food2: "전복죽, 성게미역국"
+        }
+      },
+      {
+        id: "ai-nohyung-supermarket",
+        title: "노형수퍼마켙 미디어아트 체험전",
+        subtitle: "흑백 공간에서 컬러 미디어아트로 전환되는 실내 몰입형 체험 공간",
+        category: "체험/과학",
+        indoor: true,
+        area: "제주시",
+        startDate: "2026-01-01",
+        endDate: "2027-12-31",
+        hours: "09:30 - 19:00",
+        closedDays: [],
+        price: "어린이(7세) 10,000원 / 성인 15,000원 (36개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 제주시 노형로 89",
+        isSeasonal: false,
+        dining: {
+          spot7: "노형동 수제돈까스·우동 전문점",
+          food7: "안심돈까스, 새우튀김우동",
+          spot2: "노형동 가족 한식당(아기의자 완비)",
+          food2: "소고기무국, 계란말이 정식"
+        }
+      }
+    ];
+
+    // 상태 변수
+    const now = new Date();
+    let selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let viewYear = selectedDate.getFullYear();
+    let viewMonth = selectedDate.getMonth();
+    let dateMode = "today"; // today | weekend | all
+    let selectedCategory = "전체";
+    let withToddler = false;
+    let calendarOpen = true;
+    let currentModalEvent = null;
+    let hourlyWeatherCache = null;
+
+    // 네이버 지도 검색 링크 헬퍼
+    function getNaverMapSearchUrl(placeName, areaHint = "제주") {
+      const cleanName = String(placeName || "").trim();
+      const cleanArea = String(areaHint || "제주").split("/")[0].trim();
+      const query = cleanName.includes("제주") ? cleanName : `제주 ${cleanArea} ${cleanName}`.replace(/\s+/g, " ").trim();
+      return `https://map.naver.com/v5/search/${encodeURIComponent(query)}`;
     }
 
-    function addMinutes(timeStr, mins) {
-      const [h, m] = timeStr.split(":").map(Number);
-      const total = h * 60 + m + mins;
-      const nh = Math.floor((total / 60) % 24);
-      const nm = total % 60;
-      return `${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`;
+    function parseCandidatePlaces(rawText) {
+      if (Array.isArray(rawText)) {
+        return rawText.map(item => String(item || "").trim()).filter(Boolean);
+      }
+      if (!rawText) return [];
+      return String(rawText)
+        .split(/,|\/|·|또는|\n/)
+        .map(s => s.replace(/\(.*?\)/g, "").trim())
+        .filter(Boolean);
     }
 
-    function updateCoursePlan() {
-      if (!currentModalEvent) return;
-      const ev = currentModalEvent;
-      const depTime = document.getElementById("customTimeInput").value || "10:30";
-      const depHour = parseInt(depTime.split(":")[0], 10);
-      const w = getWeatherForHour(depHour);
+    function renderNaverMapChips(rawText, areaHint = "제주") {
+      const places = parseCandidatePlaces(rawText);
+      if (places.length === 0) return "";
+      return places
+        .map(name => {
+          const href = getNaverMapSearchUrl(name, areaHint);
+          return `<a href="${href}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="naver-map-chip">${name} 지도 ↗</a>`;
+        })
+        .join("");
+    }
 
-      const weatherAdvice = w.isRain || w.pop >= 50
-        ? (ev.indoor
-            ? "비/강풍 예보가 있지만 실내 중심 일정이라 쾌적하게 관람할 수 있습니다."
-            : "강수 확률이 있어 우비·방수겉옷을 챙기거나 실내 전시 위주로 짧은 코스를 권장합니다.")
-        : "야외 이동과 사진 촬영하기 무난한 날씨입니다. 바닷바람 대비 얇은 겉옷을 챙기세요.";
+    // 저장된 추가 행사 + 자동 업데이트 행사 로드
+    function getAllEvents() {
+      const customSaved = JSON.parse(localStorage.getItem("jeju_kids_custom_events") || "[]");
+      const syncedSaved = JSON.parse(localStorage.getItem("jeju_kids_synced_events") || "[]");
+      const map = new Map();
+      [...syncedSaved, ...customSaved, ...BASE_EVENTS].forEach(ev => {
+        if (!map.has(ev.id)) map.set(ev.id, ev);
+      });
+      return Array.from(map.values());
+    }
 
-      document.getElementById("modalWeatherBox").innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-sky-900">${w.icon} 출발시간(${depTime}) 예상 날씨: ${w.temp}°C · ${w.label}</span>
-          <span class="text-[11px] font-bold text-sky-700">강수확률 ${w.pop}%</span>
-        </div>
-        <p class="text-[11px] text-sky-800 mt-1 leading-relaxed">${weatherAdvice}</p>
-      `;
+    function toDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
 
-      const spot = withToddler ? ev.dining.spot2 : ev.dining.spot7;
-      const food = withToddler ? ev.dining.food2 : ev.dining.food7;
-      const isMorning = depHour < 12;
+    // GitHub Actions로 갱신된 events.json 불러오기
+    async function syncLatestEvents(isManual = false) {
+      const statusEl = document.getElementById("syncStatusText");
+      const btn = document.getElementById("syncBtn");
+      if (isManual) btn.textContent = "⏳ 수집중...";
 
-      const steps = isMorning
-        ? [
-            {
-              time: `${depTime} ~ ${addMinutes(depTime, 35)}`,
-              title: `제주시 출발 → ${ev.area} 이동`,
-              desc: withToddler
-                ? "이동 중 2세 딸 오전 쪽잠 시간 활용 및 유모차·기저귀 가방 체크"
-                : "7살 아들과 오늘 볼 전시·체험 포인트 미리 이야기하며 이동"
-            },
-            {
-              time: `${addMinutes(depTime, 40)} ~ ${addMinutes(depTime, 140)}`,
-              title: `${ev.title} 관람 및 체험`,
-              desc: withToddler
-                ? "유모차 이동 동선 우선 관람 + 7살 아들 포토존·체험 부스 집중 이용"
-                : "7살 아들 눈높이 해설·체험 프로그램 참여 후 기념품 구경"
-            },
-            {
-              time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
-              title: `🍽️ 추천 식당: ${spot}`,
-              desc: `추천 음식: ${food}`
-            },
-            {
-              time: `${addMinutes(depTime, 230)} ~`,
-              title: "인근 키즈 친화 카페 휴식 후 귀가",
-              desc: withToddler
-                ? "2세 낮잠·수유 휴식 겸 제주 감귤주스·디저트 타임 후 안전 귀가"
-                : "한라봉·감귤 음료 마시며 오늘 본 내용 복습 후 귀가"
-            }
-          ]
-        : [
-            {
-              time: `${depTime} ~ ${addMinutes(depTime, 35)}`,
-              title: `제주시 출발 → ${ev.area} 이동`,
-              desc: "오후 나들이 출발 (기온 변화 대비 겉옷 지참)"
-            },
-            {
-              time: `${addMinutes(depTime, 40)} ~ ${addMinutes(depTime, 140)}`,
-              title: `${ev.title} 관람 및 체험`,
-              desc: withToddler
-                ? "오후 낮잠 직후 컨디션 좋은 시간대에 핵심 구역 위주 알찬 관람"
-                : "오후 체험 프로그램 참여 및 야외/실내 주요 스팟 정복"
-            },
-            {
-              time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
-              title: `🍽️ 이른 저녁 추천 식당: ${spot}`,
-              desc: `추천 음식: ${food}`
-            }
-          ];
+      try {
+        const res = await fetch(`./events.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("events.json 없음");
+        const data = await res.json();
+        if (Array.isArray(data.events) && data.events.length > 0) {
+          localStorage.setItem("jeju_kids_synced_events", JSON.stringify(data.events));
+          statusEl.textContent = `자동수집 반영됨 (${data.updatedAt || "최신"} · ${data.events.length}건)`;
+          if (isManual) alert(`최신 제주 행사 ${data.events.length}건을 반영했습니다!`);
+        } else {
+          statusEl.textContent = `기본 데이터 사용 중 (자동수집 0건)`;
+          if (isManual) alert("현재 새로 수집된 외부 행사가 없어 기본 데이터로 유지됩니다.");
+        }
+      } catch (e) {
+        statusEl.textContent = "기본 데이터 사용 중 (events.json 대기)";
+        if (isManual) alert("아직 GitHub Actions에서 events.json이 생성되지 않았습니다. GitHub Actions 탭에서 한 번 실행해 주세요.");
+      } finally {
+        btn.textContent = "🔄 업데이트";
+        renderCalendar();
+        renderEvents();
+      }
+    }
 
-      document.getElementById("modalTimeline").innerHTML = steps.map((st, i) => `
-        <div class="p-3 rounded-2xl bg-white border border-orange-100">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold">STEP ${i + 1}</span>
-            <span class="text-[11px] font-bold text-stone-500">${st.time}</span>
+    // 실시간 제주시 날씨 (Open-Meteo 무료 API)
+    async function fetchJejuWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=33.4996&longitude=126.5312&current_weather=true&hourly=temperature_2m,precipitation_probability,weathercode&timezone=Asia%2FSeoul";
+        const res = await fetch(url);
+        const data = await res.json();
+        hourlyWeatherCache = data.hourly;
+        const cw = data.current_weather;
+        const info = interpretWeatherCode(cw.weathercode);
+        document.getElementById("weatherBadge").textContent = `${info.icon} 제주시 ${Math.round(cw.temperature)}°C · ${info.label}`;
+      } catch (e) {
+        document.getElementById("weatherBadge").textContent = "🌤️ 제주시 13°C · 맑음/구름";
+      }
+    }
+
+    function interpretWeatherCode(code) {
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: "☔", label: "비 예보", isRain: true };
+      if ([71, 73, 75, 85, 86].includes(code)) return { icon: "❄️", label: "눈/진눈깨비", isRain: true };
+      if ([1, 2, 3].includes(code)) return { icon: "⛅", label: "구름 많음", isRain: false };
+      return { icon: "☀️", label: "맑음", isRain: false };
+    }
+
+    function toggleToddler() {
+      withToddler = !withToddler;
+      const btn = document.getElementById("toddlerToggle");
+      const state = document.getElementById("toddlerState");
+      const sub = document.getElementById("subtitleText");
+      if (withToddler) {
+        btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-orange-500 border-orange-500 text-white";
+        state.className = "px-1.5 py-0.5 rounded-full text-[10px] bg-white text-orange-600";
+        state.textContent = "ON";
+        sub.textContent = "👦 7살 아들 + 👶 2살 딸 유모차·낮잠 맞춤";
+      } else {
+        btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-stone-100 border-stone-200 text-stone-600";
+        state.className = "px-1.5 py-0.5 rounded-full text-[10px] bg-stone-300 text-white";
+        state.textContent = "OFF";
+        sub.textContent = "👦 7살 아들과 함께하는 제주 나들이";
+      }
+      renderEvents();
+    }
+
+    function selectQuickDate(mode) {
+      dateMode = mode;
+      const today = new Date();
+      if (mode === "today") {
+        selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        viewYear = selectedDate.getFullYear();
+        viewMonth = selectedDate.getMonth();
+      } else if (mode === "weekend") {
+        const day = today.getDay();
+        const diff = day === 6 ? 0 : (6 - day);
+        selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + diff);
+        viewYear = selectedDate.getFullYear();
+        viewMonth = selectedDate.getMonth();
+      }
+      ["btnToday", "btnWeekend", "btnAllDates"].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition";
+      });
+      const activeId = mode === "today" ? "btnToday" : mode === "weekend" ? "btnWeekend" : "btnAllDates";
+      document.getElementById(activeId).className = "px-3 py-1.5 rounded-full text-xs font-bold bg-stone-800 text-white transition";
+
+      renderCalendar();
+      renderEvents();
+    }
+
+    function toggleCalendar() {
+      calendarOpen = !calendarOpen;
+      document.getElementById("calendarSection").classList.toggle("hidden", !calendarOpen);
+      document.getElementById("toggleCalBtn").textContent = calendarOpen ? "📅 달력 접기" : "📅 달력 펼치기";
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+
+    function isEventAvailableOnDate(ev, dateObj) {
+      const dStr = toDateStr(dateObj);
+      if (dStr < ev.startDate || dStr > ev.endDate) return false;
+      if (Array.isArray(ev.closedDays) && ev.closedDays.includes(dateObj.getDay())) return false;
+      return true;
+    }
+
+    function renderCalendar() {
+      document.getElementById("calMonthLabel").textContent = `${viewYear}년 ${viewMonth + 1}월`;
+      const today = new Date();
+      document.getElementById("btnToday").textContent = `오늘 (${today.getMonth() + 1}/${today.getDate()})`;
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const grid = document.getElementById("calDaysGrid");
+      grid.innerHTML = "";
+
+      const events = getAllEvents();
+      const selStr = toDateStr(selectedDate);
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+
+      for (let day = 1; day <= lastDate; day++) {
+        const dObj = new Date(viewYear, viewMonth, day);
+        const dStr = toDateStr(dObj);
+        const isSel = dateMode !== "all" && dStr === selStr;
+        const hasEvent = events.some(ev => isEventAvailableOnDate(ev, dObj));
+        const dow = dObj.getDay();
+        const textColor = isSel ? "text-white" : dow === 0 ? "text-rose-500" : dow === 6 ? "text-sky-600" : "text-stone-700";
+
+        grid.innerHTML += `
+          <button type="button" onclick="pickDate(${viewYear}, ${viewMonth}, ${day})"
+            class="flex flex-col items-center justify-center py-1 rounded-xl ${isSel ? "bg-orange-500 font-extrabold shadow-xs" : "hover:bg-orange-50 font-semibold"}">
+            <span class="text-xs ${textColor}">${day}</span>
+            <span class="w-1 h-1 rounded-full mt-0.5 ${hasEvent ? (isSel ? "bg-white" : "bg-emerald-500") : "bg-transparent"}"></span>
+          </button>
+        `;
+      }
+    }
+
+    function pickDate(y, m, d) {
+      dateMode = "custom";
+      selectedDate = new Date(y, m, d);
+      ["btnToday", "btnWeekend", "btnAllDates"].forEach(id => {
+        document.getElementById(id).className = "px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition";
+      });
+      renderCalendar();
+      renderEvents();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0"
+          : "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0";
+      });
+      renderEvents();
+    }
+
+    // AI 찾기 검색 & 선택 추가
+    function runAiSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("aiCandidateBox");
+      const list = document.getElementById("aiCandidateList");
+      box.classList.remove("hidden");
+
+      const pool = [...AI_EXTRA_CANDIDATES, ...getAllEvents()];
+      const unique = Array.from(new Map(pool.map(item => [item.id, item])).values());
+      const matches = q
+        ? unique.filter(ev =>
+            ev.title.toLowerCase().includes(q) ||
+            ev.subtitle.toLowerCase().includes(q) ||
+            ev.address.toLowerCase().includes(q)
+          )
+        : AI_EXTRA_CANDIDATES;
+
+      if (matches.length === 0) {
+        list.innerHTML = `<p class="text-xs text-stone-600">일치하는 후보가 없습니다. 다른 키워드(예: 지브리, 빛의 벙커, 노형)로 검색해 보세요.</p>`;
+        return;
+      }
+
+      list.innerHTML = matches.map(ev => `
+        <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-stone-800 truncate">${ev.title}</p>
+            <p class="text-[11px] text-stone-500 truncate">${ev.startDate} ~ ${ev.endDate} · ${ev.area}</p>
           </div>
-          <p class="text-xs font-extrabold text-stone-800">${st.title}</p>
-          <p class="text-[11px] text-stone-600 mt-0.5 leading-relaxed">${st.desc}</p>
+          <button type="button" onclick='addCandidateToList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
+            class="px-2.5 py-1.5 rounded-lg bg-orange-500 text-white text-[11px] font-bold shrink-0">
+            + 목록추가
+          </button>
         </div>
       `).join("");
     }
 
-    // 초기 실행
-    fetchJejuWeather();
-    renderCalendar();
-    renderEvents();
-    syncLatestEvents(false);
-  </script>
-</body>
-</html>
+    function addCandidateToList(ev) {
+      const saved = JSON.parse(localStorage.getItem("jeju_kids_custom_events") || "[]");
+      if (!saved.some(item => item.id === ev.id)) {
+        saved.unshift(ev);
+        localStorage.setItem("jeju_kids_custom_events", JSON.stringify(saved));
+      }
+      document.getElementById("searchInput").value = "";
+      closeAiBox();
+      renderCalendar();
+      renderEvents();
+    }
+
+    function closeAiBox() {
+      document.getElementById("aiCandidateBox").classList.add("hidden");
+    }
+
+    function resetCustomEvents() {
+      localStorage.removeItem("jeju_kids_custom_events");
+      renderCalendar();
+      renderEvents();
+    }
+
+    function copyAddress(e, addr) {
+      e.stopPropagation();
+      navigator.clipboard?.writeText(addr);
+      alert("주소가 복사되었습니다:\n" + addr);
+    }
+
+    function renderEvents() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const freeOnly = document.getElementById("freeOnlyCheck").checked;
+      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+
+      document.getElementById("dateBasisBadge").textContent =
+        dateMode === "all"
+          ? "전체 운영 일정 기준"
+          : `${selectedDate.getMonth() + 1}월 ${selectedDate.getDate()}일(${dayNames[selectedDate.getDay()]}) 운영 기준`;
+
+      let list = getAllEvents().filter(ev => {
+        if (dateMode !== "all" && !isEventAvailableOnDate(ev, selectedDate)) return false;
+        if (selectedCategory === "실내" && !ev.indoor) return false;
+        if (selectedCategory !== "전체" && selectedCategory !== "실내" && ev.category !== selectedCategory) return false;
+        if (freeOnly && !ev.isFree) return false;
+        if (keyword) {
+          const hay = `${ev.title} ${ev.subtitle} ${ev.address} ${ev.area}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      // 기획전·특별전·시즌제 행사 우선 정렬 (상시 시설 후순위)
+      list.sort((a, b) => (b.isSeasonal ? 1 : 0) - (a.isSeasonal ? 1 : 0));
+
+      document.getElementById("eventCountLabel").textContent = `추천 행사 ${list.length}건`;
+      const container = document.getElementById("eventList");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-orange-100 card-shadow">
+            <p class="text-sm font-bold text-stone-700">선택한 날짜·조건에 운영하는 행사가 없습니다.</p>
+            <p class="text-xs text-stone-400 mt-1">다른 날짜를 선택하거나 상단 'AI 찾기'로 행사를 추가해 보세요.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(ev => {
+        const badgeSeasonal = ev.isSeasonal
+          ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 font-bold text-[11px]">✨ 기획·시즌</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-500 font-semibold text-[11px]">상시운영</span>`;
+        const badgeIndoor = ev.indoor
+          ? `<span class="text-sky-600 font-bold text-[11px]">☔ 실내</span>`
+          : `<span class="text-emerald-600 font-bold text-[11px]">☀️ 야외</span>`;
+        const kidTag = withToddler
