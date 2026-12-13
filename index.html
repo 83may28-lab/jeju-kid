@@ -45,42 +45,34 @@
 <body class="min-h-screen pb-16">
   <div class="max-w-md mx-auto px-4 pt-4">
     <header class="bg-white rounded-3xl p-4 card-shadow border border-orange-100 mb-3">
-      <div class="flex items-start justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-2xl shadow-sm shrink-0">
-            🍊
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <h1 class="text-lg font-extrabold tracking-tight text-stone-800">제주 키즈 나들이</h1>
-              <span id="weatherBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-100">
-                🌤️ 제주시 불러오는 중...
-              </span>
-            </div>
-            <p id="subtitleText" class="text-xs text-stone-500 mt-0.5 font-medium">👦 7살 아들과 함께하는 제주 나들이</p>
-          </div>
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-2xl shadow-sm shrink-0">
+          🍊
         </div>
-
-        <button id="toddlerToggle" type="button" onclick="toggleToddler()"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-stone-100 border-stone-200 text-stone-600">
-          <span>👶 2살 딸도 같이</span>
-          <span id="toddlerState" class="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-300 text-white">OFF</span>
-        </button>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-lg font-extrabold tracking-tight text-stone-800 whitespace-nowrap">제주 키즈 나들이</h1>
+            <span id="weatherBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-100 whitespace-nowrap">
+              🌤️ 제주시 불러오는 중...
+            </span>
+          </div>
+          <p id="subtitleText" class="text-xs text-stone-500 mt-0.5 font-medium">👦 7살 아들과 함께하는 제주 나들이</p>
+        </div>
       </div>
 
       <div class="mt-3 flex gap-1.5">
-        <div class="relative flex-1">
+        <div class="relative flex-1 min-w-0">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔍</span>
           <input id="searchInput" type="text" placeholder="행사·장소 검색 (예: 지브리, 동백, 팝업)"
             oninput="renderEvents()"
             class="w-full pl-8 pr-3 py-2.5 rounded-2xl bg-orange-50/60 border border-orange-100 text-xs font-medium text-stone-700 placeholder-stone-400 focus:outline-none focus:border-orange-400" />
         </div>
         <button type="button" onclick="runAiSearch()"
-          class="px-3 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0">
+          class="px-3 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0 whitespace-nowrap">
           ✨ AI 찾기
         </button>
         <button id="syncBtn" type="button" onclick="syncLatestEvents(true)"
-          class="px-2.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold active:scale-95 transition shrink-0"
+          class="px-2.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold active:scale-95 transition shrink-0 whitespace-nowrap"
           title="GitHub 자동수집 최신 행사 불러오기">
           🔄 업데이트
         </button>
@@ -88,7 +80,7 @@
 
       <div class="mt-2 flex items-center justify-between text-[11px] text-stone-400 px-1">
         <span id="syncStatusText">기본 내장 데이터 준비됨</span>
-        <button type="button" onclick="resetCustomEvents()" class="underline hover:text-orange-600">추가목록 초기화</button>
+        <button type="button" onclick="resetCustomEvents()" class="underline hover:text-orange-600 whitespace-nowrap">추가목록 초기화</button>
       </div>
 
       <div id="aiCandidateBox" class="hidden mt-3 p-3 rounded-2xl bg-amber-50/90 border border-amber-200">
@@ -99,23 +91,24 @@
         <div id="aiCandidateList" class="space-y-2"></div>
       </div>
 
-      <div class="mt-3 flex items-center justify-between gap-1.5">
-        <div class="flex items-center gap-1.5">
+      <!-- 빠른 날짜 선택 + 달력 접기 (한 줄 유지) -->
+      <div class="mt-3 flex items-center justify-between gap-1">
+        <div class="flex items-center gap-1 min-w-0">
           <button id="btnToday" type="button" onclick="selectQuickDate('today')"
-            class="px-3 py-1.5 rounded-full text-xs font-bold bg-stone-800 text-white transition">
+            class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-800 text-white transition shrink-0 whitespace-nowrap">
             오늘
           </button>
           <button id="btnWeekend" type="button" onclick="selectQuickDate('weekend')"
-            class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition">
+            class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-orange-50 text-stone-600 border border-orange-100 transition shrink-0 whitespace-nowrap">
             이번 주말
           </button>
           <button id="btnAllDates" type="button" onclick="selectQuickDate('all')"
-            class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition">
+            class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-orange-50 text-stone-600 border border-orange-100 transition shrink-0 whitespace-nowrap">
             전체 일정
           </button>
         </div>
         <button id="toggleCalBtn" type="button" onclick="toggleCalendar()"
-          class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+          class="px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0 whitespace-nowrap">
           📅 달력 접기
         </button>
       </div>
@@ -139,23 +132,25 @@
       </div>
 
       <div class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <button data-cat="전체" onclick="selectCategory('전체')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0">전체</button>
-        <button data-cat="체험/과학" onclick="selectCategory('체험/과학')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">체험/과학</button>
-        <button data-cat="전시/박물관" onclick="selectCategory('전시/박물관')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">전시/박물관</button>
-        <button data-cat="자연/축제" onclick="selectCategory('자연/축제')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0">자연/축제</button>
-        <button data-cat="실내" onclick="selectCategory('실내')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-sky-700 border border-sky-100 shrink-0">☔ 실내(우천·강풍)</button>
+        <button data-cat="전체" onclick="selectCategory('전체')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0 whitespace-nowrap">전체</button>
+        <button data-cat="체험/과학" onclick="selectCategory('체험/과학')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0 whitespace-nowrap">체험/과학</button>
+        <button data-cat="전시/박물관" onclick="selectCategory('전시/박물관')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0 whitespace-nowrap">전시/박물관</button>
+        <button data-cat="자연/축제" onclick="selectCategory('자연/축제')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0 whitespace-nowrap">자연/축제</button>
+        <button data-cat="실내" onclick="selectCategory('실내')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-sky-700 border border-sky-100 shrink-0 whitespace-nowrap">☔ 실내(우천·강풍)</button>
       </div>
     </header>
 
-    <div class="flex items-center justify-between px-1 mb-2.5">
-      <div class="flex items-center gap-2">
-        <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800">추천 행사 0건</span>
-        <span id="dateBasisBadge" class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold">기준일</span>
+    <!-- 결과 카운트 & 2세 딸 동반 토글 -->
+    <div class="flex items-center justify-between gap-2 px-1 mb-2.5">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800 whitespace-nowrap">추천 행사 0건</span>
+        <span id="dateBasisBadge" class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold truncate">기준일</span>
       </div>
-      <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 cursor-pointer">
-        <input id="freeOnlyCheck" type="checkbox" onchange="renderEvents()" class="rounded text-orange-500 focus:ring-orange-400" />
-        <span>무료 입장만</span>
-      </label>
+      <button id="toddlerToggle" type="button" onclick="toggleToddler()"
+        class="flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold transition-all shrink-0 whitespace-nowrap bg-white border-orange-200 text-stone-700">
+        <span>👶 2세 딸과 같이</span>
+        <span id="toddlerState" class="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-300 text-white">OFF</span>
+      </button>
     </div>
 
     <main id="eventList" class="space-y-3"></main>
@@ -550,12 +545,12 @@
       const state = document.getElementById("toddlerState");
       const sub = document.getElementById("subtitleText");
       if (withToddler) {
-        btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-orange-500 border-orange-500 text-white";
+        btn.className = "flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold transition-all shrink-0 whitespace-nowrap bg-orange-500 border-orange-500 text-white";
         state.className = "px-1.5 py-0.5 rounded-full text-[10px] bg-white text-orange-600";
         state.textContent = "ON";
         sub.textContent = "👦 7살 아들 + 👶 2살 딸 유모차·낮잠 맞춤";
       } else {
-        btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all shrink-0 bg-stone-100 border-stone-200 text-stone-600";
+        btn.className = "flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold transition-all shrink-0 whitespace-nowrap bg-white border-orange-200 text-stone-700";
         state.className = "px-1.5 py-0.5 rounded-full text-[10px] bg-stone-300 text-white";
         state.textContent = "OFF";
         sub.textContent = "👦 7살 아들과 함께하는 제주 나들이";
@@ -579,10 +574,10 @@
       }
       ["btnToday", "btnWeekend", "btnAllDates"].forEach(id => {
         const el = document.getElementById(id);
-        el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition";
+        el.className = "px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-orange-50 text-stone-600 border border-orange-100 transition shrink-0 whitespace-nowrap";
       });
       const activeId = mode === "today" ? "btnToday" : mode === "weekend" ? "btnWeekend" : "btnAllDates";
-      document.getElementById(activeId).className = "px-3 py-1.5 rounded-full text-xs font-bold bg-stone-800 text-white transition";
+      document.getElementById(activeId).className = "px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-800 text-white transition shrink-0 whitespace-nowrap";
 
       renderCalendar();
       renderEvents();
@@ -647,7 +642,7 @@
       dateMode = "custom";
       selectedDate = new Date(y, m, d);
       ["btnToday", "btnWeekend", "btnAllDates"].forEach(id => {
-        document.getElementById(id).className = "px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-stone-600 border border-orange-100 transition";
+        document.getElementById(id).className = "px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-orange-50 text-stone-600 border border-orange-100 transition shrink-0 whitespace-nowrap";
       });
       renderCalendar();
       renderEvents();
@@ -658,8 +653,8 @@
       document.querySelectorAll(".cat-btn").forEach(btn => {
         const active = btn.dataset.cat === cat;
         btn.className = active
-          ? "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0"
-          : "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0";
+          ? "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0 whitespace-nowrap"
+          : "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0 whitespace-nowrap";
       });
       renderEvents();
     }
@@ -730,7 +725,6 @@
 
     function renderEvents() {
       const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-      const freeOnly = document.getElementById("freeOnlyCheck").checked;
       const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
 
       document.getElementById("dateBasisBadge").textContent =
@@ -742,7 +736,6 @@
         if (dateMode !== "all" && !isEventAvailableOnDate(ev, selectedDate)) return false;
         if (selectedCategory === "실내" && !ev.indoor) return false;
         if (selectedCategory !== "전체" && selectedCategory !== "실내" && ev.category !== selectedCategory) return false;
-        if (freeOnly && !ev.isFree) return false;
         if (keyword) {
           const hay = `${ev.title} ${ev.subtitle || ""} ${ev.address || ""} ${ev.area || ""}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
