@@ -460,12 +460,12 @@
         .filter(Boolean);
     }
 
-    function renderNaverMapChips(rawText, areaHint = "제주") {
+    function renderNaverMapChips(rawText) {
       const places = parseCandidatePlaces(rawText);
       if (places.length === 0) return "";
       return places
         .map(name => {
-          const href = getNaverMapSearchUrl(name, areaHint);
+          const href = getNaverMapSearchUrl(name);
           return `<a href="${href}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="naver-map-chip">${name} 지도 ↗</a>`;
         })
         .join("");
@@ -887,8 +887,8 @@
       const food = withToddler ? ev.dining.food2 : ev.dining.food7;
       const cafe = withToddler ? ev.dining.cafe2 : ev.dining.cafe7;
       const cafeFood = withToddler ? ev.dining.foodCafe2 : ev.dining.foodCafe7;
-      const diningChipsHtml = renderNaverMapChips(spot, ev.area);
-      const cafeChipsHtml = renderNaverMapChips(cafe, ev.area);
+      const diningChipsHtml = renderNaverMapChips(spot);
+      const cafeChipsHtml = renderNaverMapChips(cafe);
       const isMorning = depHour < 12;
 
       const steps = isMorning
