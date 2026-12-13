@@ -91,7 +91,6 @@
         <div id="aiCandidateList" class="space-y-2"></div>
       </div>
 
-      <!-- 빠른 날짜 선택 + 달력 접기 (한 줄 유지) -->
       <div class="mt-3 flex items-center justify-between gap-1">
         <div class="flex items-center gap-1 min-w-0">
           <button id="btnToday" type="button" onclick="selectQuickDate('today')"
@@ -140,7 +139,6 @@
       </div>
     </header>
 
-    <!-- 결과 카운트 & 2세 딸 동반 토글 -->
     <div class="flex items-center justify-between gap-2 px-1 mb-2.5">
       <div class="flex items-center gap-1.5 min-w-0">
         <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800 whitespace-nowrap">추천 행사 0건</span>
@@ -186,7 +184,7 @@
 
       <div class="mt-4">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-xs font-extrabold text-stone-800">🗺️ 출발시간·날씨 맞춤 추천 코스 (식당·카페·추천음식)</h3>
+          <h3 class="text-xs font-extrabold text-stone-800">🗺️ 출발시간·날씨 맞춤 추천 코스 (인근 식당·카페·메뉴)</h3>
           <span id="modalKidModeTag" class="text-[11px] font-bold text-orange-600">👦 7세 기준</span>
         </div>
         <div id="modalTimeline" class="space-y-2.5"></div>
@@ -202,7 +200,7 @@
         subtitle: "토토로·센과 치히로 등 지브리 명장면 포토존 & 도토리숲 굿즈",
         category: "전시/박물관",
         indoor: true,
-        area: "구좌/성산",
+        area: "송당/구좌",
         startDate: "2026-07-11",
         endDate: "2027-07-11",
         hours: "09:30 - 18:00 (연중무휴)",
@@ -212,12 +210,14 @@
         address: "제주특별자치도 제주시 구좌읍 비자림로 1183 (제주동화마을)",
         isSeasonal: true,
         dining: {
-          spot7: "송당무밭, 구좌읍 평대리 수제돈까스",
-          food7: "흑돼지 등심돈까스, 제주 당근주스",
-          cafe7: "송당리 감귤카페, 비자림로 대형카페",
-          spot2: "동화마을 인근 보말칼국수·죽 전문점",
-          food2: "전복죽(순한맛), 보말칼국수 면 건져주기",
-          cafe2: "구좌읍 좌식·키즈친화 카페"
+          spot7: "송당 산들네식당, 서연국수",
+          food7: "산들네식당 계절솥밥·전복물회 / 서연국수 따뜻한 고기국수",
+          cafe7: "스타벅스 더제주송당파크R점, 코리코카페",
+          foodCafe7: "송당파크R점 제주 음료·디저트 / 코리코카페 케이크·음료",
+          spot2: "송당 산들네식당, 서연국수",
+          food2: "산들네식당 맑은 성게미역국·계절솥밥 / 서연국수 담백한 국수",
+          cafe2: "스타벅스 더제주송당파크R점, 미스터밀크 송당",
+          foodCafe2: "송당파크R점 넓은 좌석 휴식 / 미스터밀크 유기농 우유 아이스크림"
         }
       },
       {
@@ -226,7 +226,7 @@
         subtitle: "활짝 핀 붉은 동백꽃 정원과 아기 흑돼지 쇼, 토끼·염소 먹이주기, 겨울 감귤따기 체험",
         category: "자연/축제",
         indoor: false,
-        area: "남원/표선",
+        area: "남원 신례리",
         startDate: "2026-11-14",
         endDate: "2027-01-31",
         hours: "09:00 - 18:00",
@@ -236,12 +236,14 @@
         address: "제주특별자치도 서귀포시 남원읍 신례동로 256",
         isSeasonal: true,
         dining: {
-          spot7: "공천포식당, 남원읍 해물칼국수 전문점",
-          food7: "한치물회(아이용 국수사리), 보말칼국수",
-          cafe7: "휴애리 인근 감귤카페, 남원 바다뷰 카페",
-          spot2: "남원읍 큰엉 인근 가족 한식당",
-          food2: "맑은 갈비탕, 계란찜, 흰밥",
-          cafe2: "남원읍 넓은 좌석 베이커리카페"
+          spot7: "이치카, 낭만화로구이",
+          food7: "이치카 소유라멘·멸치라멘 / 낭만화로구이 흑돼지 구이",
+          cafe7: "휴애리커피샵, 카페 담소요",
+          foodCafe7: "휴애리커피샵 제주 특산차·음료 / 카페 담소요 연못뷰 음료",
+          spot2: "이치카, 팔팔 정육수산 식당",
+          food2: "이치카 멸치라멘·공기밥 / 팔팔 정육수산 식당 가족 정식",
+          cafe2: "휴애리커피샵, 카페 담소요",
+          foodCafe2: "공원에서 바로 쉬는 음료·간식 타임"
         }
       },
       {
@@ -250,7 +252,7 @@
         subtitle: "비바람 피할 수 있는 유리온실 동백 전시와 숲속 포토스팟 산책",
         category: "자연/축제",
         indoor: false,
-        area: "서귀포/중문",
+        area: "안덕 병악로",
         startDate: "2026-12-01",
         endDate: "2027-02-28",
         hours: "08:30 - 18:00",
@@ -260,12 +262,14 @@
         address: "제주특별자치도 서귀포시 안덕면 병악로 166",
         isSeasonal: true,
         dining: {
-          spot7: "안덕 창천삼거리 춘자멸치국수, 흑돼지돈까스",
-          food7: "멸치국수, 수제 흑돼지돈까스",
-          cafe7: "카멜리아힐 인근 온실카페, 안덕 감귤주스 카페",
-          spot2: "중문색달해변 인근 전복죽·한식당",
-          food2: "전복야채죽, 아기 된장국 정식",
-          cafe2: "안덕면 아기동반 휴식 카페"
+          spot7: "큰길, 카페 EPL",
+          food7: "큰길 든든한 한식 식사 / 카페 EPL 해산물 파스타·전복 리조토",
+          cafe7: "카페을리, 터틀락",
+          foodCafe7: "카페을리 당근치즈 머핀·크로플 / 터틀락 숲뷰 음료",
+          spot2: "큰길, 카페 EPL",
+          food2: "큰길 자극 적은 식사 / 카페 EPL 전복 리조토",
+          cafe2: "카페을리, 터틀락",
+          foodCafe2: "카페을리 잔디마당 옆 음료·디저트 / 터틀락 여유 휴식"
         }
       },
       {
@@ -274,7 +278,7 @@
         subtitle: "7살 아이 눈높이 겨울철 별자리 해설과 의자가 움직이는 4D 우주 입체영상, 대형 망원경 관측",
         category: "체험/과학",
         indoor: true,
-        area: "제주시",
+        area: "제주시 오등·아라",
         startDate: "2026-01-01",
         endDate: "2027-12-31",
         hours: "14:00 - 22:00 (매주 월요일 휴관)",
@@ -284,12 +288,14 @@
         address: "제주특별자치도 제주시 선돌목동길 60",
         isSeasonal: false,
         dining: {
-          spot7: "아라동 수제돈까스, 연북로 고기국수 전문점",
-          food7: "고기국수, 왕돈까스",
-          cafe7: "아라동 키즈친화 디저트카페, 오등동 베이커리카페",
-          spot2: "아라동 키즈친화 한식·곰탕 전문점",
-          food2: "맑은 소고기곰탕, 계란말이",
-          cafe2: "아라동 유모차 출입 편한 카페"
+          spot7: "숙성도 노형본관, 마므레 제주공항본점",
+          food7: "숙성도 흑돼지 구이 / 마므레 훈연 흑돼지·바비큐",
+          cafe7: "커피템플, 푸아루",
+          foodCafe7: "커피템플 탠저린 라떼 / 푸아루 파운드·디저트",
+          spot2: "마므레 제주공항본점, 숙성도 노형본관",
+          food2: "마므레 가족 외식 메뉴 / 숙성도 구이·사이드",
+          cafe2: "커피템플, 키에키 커피 스탠드",
+          foodCafe2: "커피템플 음료·휴식 / 키에키 커피 스탠드 파운드·샌드"
         }
       },
       {
@@ -298,7 +304,7 @@
         subtitle: "실제 전투기와 수송기 20여 대가 실내에 전시된 아시아 최대 규모 항공·우주 테마 박물관",
         category: "체험/과학",
         indoor: true,
-        area: "서귀포/중문",
+        area: "안덕 녹차분재로",
         startDate: "2026-01-01",
         endDate: "2027-12-31",
         hours: "09:00 - 18:00 (매월 세 번째 월요일 휴관)",
@@ -308,12 +314,14 @@
         address: "제주특별자치도 서귀포시 안덕면 녹차분재로 218",
         isSeasonal: false,
         dining: {
-          spot7: "오설록 티뮤지엄 인근 수제버거·돈까스 식당",
-          food7: "제주 흑돼지 돈까스, 감자튀김",
-          cafe7: "오설록 티뮤지엄, 안덕 대형 베이커리카페",
-          spot2: "신화월드 내 키즈 프렌들리 한식·우동 전문점",
-          food2: "가쓰오 우동, 아기 주먹밥",
-          cafe2: "안덕면 조용한 가족 카페"
+          spot7: "JAM 박물관 3층 식당, 큰길",
+          food7: "박물관 3층 간편 식사 / 큰길 든든한 한식",
+          cafe7: "카페 휴일로, 카페을리",
+          foodCafe7: "카페 휴일로 설록라떼·한라산 케이크 / 카페을리 머핀·음료",
+          spot2: "JAM 박물관 3층 식당, 큰길",
+          food2: "박물관 동선 내 식사 / 큰길 가족 식사",
+          cafe2: "카페 휴일로, 터틀락",
+          foodCafe2: "카페 휴일로 음료·케이크 / 터틀락 조용한 휴식"
         }
       },
       {
@@ -322,7 +330,7 @@
         subtitle: "제주 화산섬 형성과 해양 생물 실물 표본, 7세 아이 호기심 자극하는 무료 실내 전시",
         category: "전시/박물관",
         indoor: true,
-        area: "제주시",
+        area: "제주시 삼성·일도",
         startDate: "2026-01-01",
         endDate: "2027-12-31",
         hours: "09:00 - 18:00 (매주 월요일 휴관)",
@@ -332,12 +340,14 @@
         address: "제주특별자치도 제주시 삼성로 40",
         isSeasonal: false,
         dining: {
-          spot7: "제주시청·일도이동 고기국수 거리",
-          food7: "고기국수, 비빔국수(순한양념)",
-          cafe7: "일도이동 감귤카페, 제주시청 인근 디저트카페",
-          spot2: "삼성혈 인근 전복죽·한식당",
-          food2: "전복죽, 구운 고등어 백반",
-          cafe2: "이도이동·일도이동 유모차 편한 카페"
+          spot7: "완담, 용두네해장국",
+          food7: "완담 해산물 요리 / 용두네해장국 해장국·접짝뼈해장국",
+          cafe7: "제주 우무 제주 시내점, 푸아루",
+          foodCafe7: "제주 우무 커스터드·초코 푸딩 / 푸아루 시나몬롤·파운드",
+          spot2: "완담, 용두네해장국",
+          food2: "완담 식사 메뉴 / 용두네해장국 맑은 국물·공기밥",
+          cafe2: "제주 우무 제주 시내점, 키에키 커피 스탠드",
+          foodCafe2: "제주 우무 부드러운 푸딩 / 키에키 커피 스탠드 파운드·음료"
         }
       }
     ];
@@ -349,7 +359,7 @@
         subtitle: "이웃집 토토로 고양이 버스 & 지브리 캐릭터 굿즈 한정 판매",
         category: "전시/박물관",
         indoor: true,
-        area: "구좌/성산",
+        area: "송당/구좌",
         startDate: "2026-07-11",
         endDate: "2027-07-11",
         hours: "10:00 - 18:00",
@@ -359,12 +369,14 @@
         address: "제주특별자치도 제주시 구좌읍 비자림로 1183",
         isSeasonal: true,
         dining: {
-          spot7: "송당리 수제함박스테이크 전문점",
-          food7: "제주 흑돼지 함박스테이크, 콘스프",
-          cafe7: "송당리 감귤카페, 비자림로 카페",
-          spot2: "구좌읍 세화리 칼국수·죽 식당",
-          food2: "보말죽, 계란찜",
-          cafe2: "세화리 바다뷰 가족카페"
+          spot7: "송당 산들네식당, 서연국수",
+          food7: "산들네식당 계절솥밥 / 서연국수 고기국수",
+          cafe7: "코리코카페, 스타벅스 더제주송당파크R점",
+          foodCafe7: "코리코카페 디저트·음료 / 송당파크R점 정원 산책·음료",
+          spot2: "서연국수, 송당 산들네식당",
+          food2: "서연국수 담백한 국수 / 산들네식당 성게미역국",
+          cafe2: "미스터밀크 송당, 스타벅스 더제주송당파크R점",
+          foodCafe2: "미스터밀크 우유 아이스크림 / 송당파크R점 휴식"
         }
       },
       {
@@ -373,7 +385,7 @@
         subtitle: "거대한 벙커 벽면 전체에 펼쳐지는 몰입형 명화 빛과 음악 전시",
         category: "전시/박물관",
         indoor: true,
-        area: "구좌/성산",
+        area: "성산 고성리",
         startDate: "2026-10-01",
         endDate: "2027-05-31",
         hours: "10:00 - 18:20",
@@ -383,12 +395,14 @@
         address: "제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17",
         isSeasonal: true,
         dining: {
-          spot7: "성산 고성리 갈치조림·구이 전문점",
-          food7: "통갈치구이, 성게미역국",
-          cafe7: "성산일출봉 인근 카페, 고성리 베이커리카페",
-          spot2: "성산일출봉 인근 전복죽 전문점",
-          food2: "전복죽, 성게미역국",
-          cafe2: "성산읍 키즈동반 휴식 카페"
+          spot7: "맛나 분식, 서귀피안 베이커리",
+          food7: "맛나 분식 갈치조림 / 서귀피안 베이커리 식사빵·음료",
+          cafe7: "프릳츠 제주성산점, 카페더라이트",
+          foodCafe7: "프릳츠 베이커리·커피 / 카페더라이트 음료·휴식",
+          spot2: "맛나 분식, 서귀피안 베이커리",
+          food2: "맛나 분식 갈치조림·공기밥 / 서귀피안 베이커리 빵·음료",
+          cafe2: "카페더라이트, 프릳츠 제주성산점",
+          foodCafe2: "카페더라이트 휴식 / 프릳츠 빵·음료"
         }
       },
       {
@@ -397,7 +411,7 @@
         subtitle: "흑백 공간에서 컬러 미디어아트로 전환되는 실내 몰입형 체험 공간",
         category: "체험/과학",
         indoor: true,
-        area: "제주시",
+        area: "제주시 노형동",
         startDate: "2026-01-01",
         endDate: "2027-12-31",
         hours: "09:30 - 19:00",
@@ -407,12 +421,14 @@
         address: "제주특별자치도 제주시 노형로 89",
         isSeasonal: false,
         dining: {
-          spot7: "노형동 수제돈까스·우동 전문점",
-          food7: "안심돈까스, 새우튀김우동",
-          cafe7: "노형동 디저트카페, 정실마을 카페",
-          spot2: "노형동 가족 한식당",
-          food2: "소고기무국, 계란말이 정식",
-          cafe2: "노형동 유모차·아기의자 카페"
+          spot7: "숙성도 노형본관, 마므레 제주공항본점",
+          food7: "숙성도 흑돼지 구이 / 마므레 훈연 흑돼지·바비큐",
+          cafe7: "섬타르, 베이징덕 제주 노형동점 인근 카페",
+          foodCafe7: "섬타르 타르트·음료 / 노형동 디저트·음료",
+          spot2: "마므레 제주공항본점, 숙성도 노형본관",
+          food2: "마므레 가족 식사 / 숙성도 흑돼지 구이",
+          cafe2: "섬타르, 제주 우무 제주 시내점",
+          foodCafe2: "섬타르 디저트·음료 / 우무 푸딩·간식"
         }
       }
     ];
@@ -441,7 +457,7 @@
       }
       if (!rawText) return [];
       return String(rawText)
-        .split(/,|\/|·|또는|\n/)
+        .split(/,|\n/)
         .map(s => s.replace(/\(.*?\)/g, "").trim())
         .filter(Boolean);
     }
@@ -471,12 +487,14 @@
             endDate: ev.endDate || "2027-12-31",
             closedDays: Array.isArray(ev.closedDays) ? ev.closedDays : [],
             dining: {
-              spot7: baseDining.spot7 || `${areaLabel} 인근 맛집`,
-              food7: baseDining.food7 || "어린이 동반 식사",
-              cafe7: baseDining.cafe7 || `${areaLabel} 감귤카페, ${areaLabel} 베이커리카페`,
-              spot2: baseDining.spot2 || `${areaLabel} 인근 가족식당`,
-              food2: baseDining.food2 || "순한 반찬·국",
-              cafe2: baseDining.cafe2 || `${areaLabel} 유모차·키즈친화 카페`
+              spot7: baseDining.spot7 || `${areaLabel} 맛집`,
+              food7: baseDining.food7 || "추천 식사 메뉴",
+              cafe7: baseDining.cafe7 || `${areaLabel} 카페`,
+              foodCafe7: baseDining.foodCafe7 || "추천 음료·디저트",
+              spot2: baseDining.spot2 || `${areaLabel} 가족식당`,
+              food2: baseDining.food2 || "순한 추천 메뉴",
+              cafe2: baseDining.cafe2 || `${areaLabel} 휴식 카페`,
+              foodCafe2: baseDining.foodCafe2 || "편안한 휴식·간식"
             }
           });
         }
@@ -870,6 +888,7 @@
       const spot = withToddler ? ev.dining.spot2 : ev.dining.spot7;
       const food = withToddler ? ev.dining.food2 : ev.dining.food7;
       const cafe = withToddler ? ev.dining.cafe2 : ev.dining.cafe7;
+      const cafeFood = withToddler ? ev.dining.foodCafe2 : ev.dining.foodCafe7;
       const diningChipsHtml = renderNaverMapChips(spot, ev.area);
       const cafeChipsHtml = renderNaverMapChips(cafe, ev.area);
       const isMorning = depHour < 12;
@@ -892,16 +911,14 @@
             },
             {
               time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
-              title: `🍽️ 추천 식당: ${spot}`,
-              desc: `추천 음식: ${food}`,
+              title: `🍽️ 인근 식당: ${spot}`,
+              desc: `추천 메뉴: ${food}`,
               extraHtml: diningChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${diningChipsHtml}</div>` : ""
             },
             {
               time: `${addMinutes(depTime, 230)} ~`,
-              title: `☕ 추천 카페: ${cafe}`,
-              desc: withToddler
-                ? "2세 낮잠·수유 휴식 겸 제주 감귤주스·디저트 타임 후 안전 귀가"
-                : "한라봉·감귤 음료 마시며 오늘 본 내용 복습 후 귀가",
+              title: `☕ 인근 카페: ${cafe}`,
+              desc: `추천 메뉴·휴식: ${cafeFood}`,
               extraHtml: cafeChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${cafeChipsHtml}</div>` : ""
             }
           ]
@@ -920,16 +937,14 @@
             },
             {
               time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
-              title: `🍽️ 이른 저녁 추천 식당: ${spot}`,
-              desc: `추천 음식: ${food}`,
+              title: `🍽️ 이른 저녁 식당: ${spot}`,
+              desc: `추천 메뉴: ${food}`,
               extraHtml: diningChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${diningChipsHtml}</div>` : ""
             },
             {
               time: `${addMinutes(depTime, 230)} ~`,
-              title: `☕ 마무리 추천 카페: ${cafe}`,
-              desc: withToddler
-                ? "귀가 전 가벼운 간식·음료로 쉬어 가기"
-                : "따뜻한 음료와 디저트로 하루 마무리 후 귀가",
+              title: `☕ 마무리 카페: ${cafe}`,
+              desc: `추천 메뉴·휴식: ${cafeFood}`,
               extraHtml: cafeChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${cafeChipsHtml}</div>` : ""
             }
           ];
