@@ -879,4 +879,85 @@
       const cafe = withToddler ? ev.dining.cafe2 : ev.dining.cafe7;
       const diningChipsHtml = renderNaverMapChips(spot, ev.area);
       const cafeChipsHtml = renderNaverMapChips(cafe, ev.area);
-      const isMorning = depHour < 12
+      const isMorning = depHour < 12;
+
+      const steps = isMorning
+        ? [
+            {
+              time: `${depTime} ~ ${addMinutes(depTime, 35)}`,
+              title: `제주시 출발 → ${ev.area} 이동`,
+              desc: withToddler
+                ? "이동 중 2세 딸 오전 쪽잠 시간 활용 및 유모차·기저귀 가방 체크"
+                : "7살 아들과 오늘 볼 전시·체험 포인트 미리 이야기하며 이동"
+            },
+            {
+              time: `${addMinutes(depTime, 40)} ~ ${addMinutes(depTime, 140)}`,
+              title: `${ev.title} 관람 및 체험`,
+              desc: withToddler
+                ? "유모차 이동 동선 우선 관람 + 7살 아들 포토존·체험 부스 집중 이용"
+                : "7살 아들 눈높이 해설·체험 프로그램 참여 후 기념품 구경"
+            },
+            {
+              time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
+              title: `🍽️ 추천 식당: ${spot}`,
+              desc: `추천 음식: ${food}`,
+              extraHtml: diningChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${diningChipsHtml}</div>` : ""
+            },
+            {
+              time: `${addMinutes(depTime, 230)} ~`,
+              title: `☕ 추천 카페: ${cafe}`,
+              desc: withToddler
+                ? "2세 낮잠·수유 휴식 겸 제주 감귤주스·디저트 타임 후 안전 귀가"
+                : "한라봉·감귤 음료 마시며 오늘 본 내용 복습 후 귀가",
+              extraHtml: cafeChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${cafeChipsHtml}</div>` : ""
+            }
+          ]
+        : [
+            {
+              time: `${depTime} ~ ${addMinutes(depTime, 35)}`,
+              title: `제주시 출발 → ${ev.area} 이동`,
+              desc: "오후 나들이 출발 (기온 변화 대비 겉옷 지참)"
+            },
+            {
+              time: `${addMinutes(depTime, 40)} ~ ${addMinutes(depTime, 140)}`,
+              title: `${ev.title} 관람 및 체험`,
+              desc: withToddler
+                ? "오후 낮잠 직후 컨디션 좋은 시간대에 핵심 구역 위주 알찬 관람"
+                : "오후 체험 프로그램 참여 및 야외/실내 주요 스팟 정복"
+            },
+            {
+              time: `${addMinutes(depTime, 150)} ~ ${addMinutes(depTime, 220)}`,
+              title: `🍽️ 이른 저녁 추천 식당: ${spot}`,
+              desc: `추천 음식: ${food}`,
+              extraHtml: diningChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${diningChipsHtml}</div>` : ""
+            },
+            {
+              time: `${addMinutes(depTime, 230)} ~`,
+              title: `☕ 마무리 추천 카페: ${cafe}`,
+              desc: withToddler
+                ? "귀가 전 가벼운 간식·음료로 쉬어 가기"
+                : "따뜻한 음료와 디저트로 하루 마무리 후 귀가",
+              extraHtml: cafeChipsHtml ? `<div class="mt-1.5 flex flex-wrap">${cafeChipsHtml}</div>` : ""
+            }
+          ];
+
+      document.getElementById("modalTimeline").innerHTML = steps.map((st, i) => `
+        <div class="p-3 rounded-2xl bg-white border border-orange-100">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold">STEP ${i + 1}</span>
+            <span class="text-[11px] font-bold text-stone-500">${st.time}</span>
+          </div>
+          <p class="text-xs font-extrabold text-stone-800">${st.title}</p>
+          <p class="text-[11px] text-stone-600 mt-0.5 leading-relaxed">${st.desc}</p>
+          ${st.extraHtml || ""}
+        </div>
+      `).join("");
+    }
+
+    fetchJejuWeather();
+    renderCalendar();
+    renderEvents();
+    syncLatestEvents(false);
+  </script>
+</body>
+</html>
