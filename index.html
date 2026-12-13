@@ -63,13 +63,13 @@
       <div class="mt-3 flex gap-1.5">
         <div class="relative flex-1 min-w-0">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔍</span>
-          <input id="searchInput" type="text" placeholder="행사·장소 검색 (예: 지브리, 동백, 팝업)"
+          <input id="searchInput" type="text" placeholder="행사·장소 검색 (예: 크리스마스, 지브리, 동백)"
             oninput="renderEvents()"
             class="w-full pl-8 pr-3 py-2.5 rounded-2xl bg-orange-50/60 border border-orange-100 text-xs font-medium text-stone-700 placeholder-stone-400 focus:outline-none focus:border-orange-400" />
         </div>
-        <button type="button" onclick="runAiSearch(null, true)"
+        <button type="button" onclick="runAiSearch(selectedDate, true)"
           class="px-3 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0 whitespace-nowrap">
-          ✨ 예정·AI 찾기
+          ✨ 행사 찾기
         </button>
         <button id="syncBtn" type="button" onclick="syncLatestEvents(true)"
           class="px-2.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold active:scale-95 transition shrink-0 whitespace-nowrap"
@@ -79,13 +79,13 @@
       </div>
 
       <div class="mt-2 flex items-center justify-between text-[11px] text-stone-400 px-1">
-        <span id="syncStatusText">기본 내장 데이터 준비됨</span>
-        <button type="button" onclick="resetCustomEvents()" class="underline hover:text-orange-600 whitespace-nowrap">추가목록 초기화</button>
+        <span id="syncStatusText">담은 행사만 아래 표시됩니다</span>
+        <button type="button" onclick="resetCustomEvents()" class="underline hover:text-orange-600 whitespace-nowrap">담은목록 비우기</button>
       </div>
 
-      <div id="aiCandidateBox" class="hidden mt-3 p-3 rounded-2xl bg-amber-50/90 border border-amber-200">
+      <div id="aiCandidateBox" class="mt-3 p-3 rounded-2xl bg-amber-50/90 border border-amber-200">
         <div class="flex items-center justify-between mb-2">
-          <span id="aiCandidateTitle" class="text-xs font-bold text-amber-900">✨ 예정·AI 검색 후보 (선택하면 아래 목록에 추가됩니다)</span>
+          <span id="aiCandidateTitle" class="text-xs font-bold text-amber-900">✨ 선택한 날짜 행사 후보 (누르면 추가, 한 번 더 누르면 빼기)</span>
           <button type="button" onclick="closeAiBox()" class="text-xs text-stone-400 hover:text-stone-700">닫기 ✕</button>
         </div>
         <div id="aiCandidateList" class="space-y-2"></div>
@@ -141,7 +141,7 @@
 
     <div class="flex items-center justify-between gap-2 px-1 mb-2.5">
       <div class="flex items-center gap-1.5 min-w-0">
-        <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800 whitespace-nowrap">추천 행사 0건</span>
+        <span id="eventCountLabel" class="text-xs font-extrabold text-stone-800 whitespace-nowrap">담은 행사 0건</span>
         <span id="dateBasisBadge" class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold truncate">기준일</span>
       </div>
       <button id="toddlerToggle" type="button" onclick="toggleToddler()"
@@ -193,7 +193,111 @@
   </div>
 
   <script>
-    const BASE_EVENTS = [
+    const EVENT_CATALOG = [
+      {
+        id: "xmas-beach-hamdeok-2026",
+        title: "2026 제주 비치 크리스마스 (함덕 크리스마스 빌리지)",
+        subtitle: "겨울 바다 앞 대형 크리스마스트리와 경관조명, 오너먼트 만들기·가족 체험 프로그램",
+        category: "자연/축제",
+        indoor: false,
+        area: "조천 함덕",
+        startDate: "2026-12-07",
+        endDate: "2026-12-16",
+        hours: "18:00 - 22:00 (주말 체험 프로그램 별도)",
+        closedDays: [],
+        price: "현장 문의",
+        isFree: false,
+        address: "제주특별자치도 제주시 조천읍 조함해안로 525 (함덕해수욕장)",
+        isSeasonal: true,
+        dining: {
+          spot7: "함덕 서우봉 인근 흑돼지·해물식당",
+          food7: "흑돼지구이, 해물칼국수",
+          cafe7: "델문도, 카페 델문도 함덕",
+          foodCafe7: "바다뷰 음료·베이커리",
+          spot2: "함덕해수욕장 인근 가족 한식당",
+          food2: "전복죽, 맑은 국물 정식",
+          cafe2: "함덕 좌석 넓은 카페",
+          foodCafe2: "따뜻한 음료·디저트 휴식"
+        }
+      },
+      {
+        id: "xmas-beach-jaguri-2026",
+        title: "2026 제주 비치 크리스마스 (자구리 크리스마스 빌리지)",
+        subtitle: "서귀포 바다 앞 크리스마스 빌리지·윈터마켓·포토존 & 공연",
+        category: "자연/축제",
+        indoor: false,
+        area: "서귀포 자구리",
+        startDate: "2026-12-17",
+        endDate: "2026-12-24",
+        hours: "18:00 - 22:00 (12/19 콘서트 등 일부 일정 별도)",
+        closedDays: [],
+        price: "현장 문의",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 서귀동 38-3 (자구리문화예술공원)",
+        isSeasonal: true,
+        dining: {
+          spot7: "이중섭거리·서귀포 올레시장 인근 식당",
+          food7: "흑돼지 돈까스, 멸치국수",
+          cafe7: "서귀포 이중섭거리 카페",
+          foodCafe7: "감귤주스·디저트",
+          spot2: "서귀포 가족 한식당",
+          food2: "전복죽, 구운 생선 정식",
+          cafe2: "서귀포 휴식 카페",
+          foodCafe2: "따뜻한 음료·간식"
+        }
+      },
+      {
+        id: "xmas-santa-icc-2026",
+        title: "2026 산타왔수다 (ICC JEJU 윈터페스타)",
+        subtitle: "크리스마스 선물전·완구/소품 마켓과 아이랑 즐기는 체험 부스",
+        category: "체험/과학",
+        indoor: true,
+        area: "서귀포 중문",
+        startDate: "2026-12-12",
+        endDate: "2026-12-13",
+        hours: "10:00 - 17:00",
+        closedDays: [],
+        price: "현장·사전등록 안내 확인",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 중문관광로 191 (ICC 제주 2센터)",
+        isSeasonal: true,
+        dining: {
+          spot7: "중문관광단지 수제버거·돈까스 식당",
+          food7: "흑돼지 돈까스, 감자튀김",
+          cafe7: "중문 베이커리카페",
+          foodCafe7: "음료·디저트",
+          spot2: "중문 가족 한식·죽 전문점",
+          food2: "전복죽, 맑은 국물 식사",
+          cafe2: "중문 휴식 카페",
+          foodCafe2: "유모차 동반 휴식"
+        }
+      },
+      {
+        id: "xmas-weihnachten-market-2026",
+        title: "바이나흐튼 크리스마스 마켓",
+        subtitle: "크리스마스 소품·마켓과 겨울 시즌 분위기 산책",
+        category: "자연/축제",
+        indoor: false,
+        area: "안덕 평화로",
+        startDate: "2026-11-21",
+        endDate: "2027-01-03",
+        hours: "현장 운영시간 확인",
+        closedDays: [],
+        price: "마켓 무료 / 일부 체험·입장 별도",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 안덕면 평화로 654",
+        isSeasonal: true,
+        dining: {
+          spot7: "큰길, 카페 EPL",
+          food7: "큰길 한식 / 카페 EPL 파스타·리조토",
+          cafe7: "카페을리, 터틀락",
+          foodCafe7: "카페을리 머핀·크로플 / 터틀락 음료",
+          spot2: "큰길, 카페 EPL",
+          food2: "가족 식사·전복 리조토",
+          cafe2: "카페을리, 터틀락",
+          foodCafe2: "음료·디저트 휴식"
+        }
+      },
       {
         id: "ghibli-donghwa",
         title: "스튜디오 지브리展 in Jeju (제주동화마을)",
@@ -349,35 +453,6 @@
           cafe2: "제주 우무 제주 시내점, 키에키 커피 스탠드",
           foodCafe2: "제주 우무 부드러운 푸딩 / 키에키 커피 스탠드 파운드·음료"
         }
-      }
-    ];
-
-    const AI_EXTRA_CANDIDATES = [
-      {
-        id: "ai-ghibli-popup",
-        title: "스튜디오 지브리 도토리숲 특별 팝업 & 포토존",
-        subtitle: "이웃집 토토로 고양이 버스 & 지브리 캐릭터 굿즈 한정 판매",
-        category: "전시/박물관",
-        indoor: true,
-        area: "송당/구좌",
-        startDate: "2026-07-11",
-        endDate: "2027-07-11",
-        hours: "10:00 - 18:00",
-        closedDays: [],
-        price: "무료 입장 (굿즈 별도)",
-        isFree: true,
-        address: "제주특별자치도 제주시 구좌읍 비자림로 1183",
-        isSeasonal: true,
-        dining: {
-          spot7: "송당 산들네식당, 서연국수",
-          food7: "산들네식당 계절솥밥 / 서연국수 고기국수",
-          cafe7: "코리코카페, 스타벅스 더제주송당파크R점",
-          foodCafe7: "코리코카페 디저트·음료 / 송당파크R점 정원 산책·음료",
-          spot2: "서연국수, 송당 산들네식당",
-          food2: "서연국수 담백한 국수 / 산들네식당 성게미역국",
-          cafe2: "미스터밀크 송당, 스타벅스 더제주송당파크R점",
-          foodCafe2: "미스터밀크 우유 아이스크림 / 송당파크R점 휴식"
-        }
       },
       {
         id: "ai-bunker-light",
@@ -430,58 +505,6 @@
           cafe2: "섬타르, 제주 우무 제주 시내점",
           foodCafe2: "섬타르 디저트·음료 / 우무 푸딩·간식"
         }
-      },
-      {
-        id: "upcoming-winter-science-2026",
-        title: "겨울방학 키즈 로봇·코딩 & 빛 과학 특별전 (예정)",
-        subtitle: "7살 아이 손으로 조립하는 로봇 체험과 실내 빛 과학 놀이터",
-        category: "체험/과학",
-        indoor: true,
-        area: "제주시 오등·아라",
-        startDate: "2026-12-19",
-        endDate: "2027-02-28",
-        hours: "10:00 - 18:00",
-        closedDays: [],
-        price: "어린이(7세) 9,000원 / 성인 12,000원 (24개월 미만 무료)",
-        isFree: false,
-        address: "제주특별자치도 제주시 선돌목동길 60",
-        isSeasonal: true,
-        dining: {
-          spot7: "숙성도 노형본관, 마므레 제주공항본점",
-          food7: "숙성도 흑돼지 구이 / 마므레 훈연 흑돼지·바비큐",
-          cafe7: "커피템플, 푸아루",
-          foodCafe7: "커피템플 탠저린 라떼 / 푸아루 파운드·디저트",
-          spot2: "마므레 제주공항본점, 숙성도 노형본관",
-          food2: "마므레 가족 외식 메뉴 / 숙성도 구이·사이드",
-          cafe2: "커피템플, 키에키 커피 스탠드",
-          foodCafe2: "커피템플 음료·휴식 / 키에키 커피 스탠드 파운드·샌드"
-        }
-      },
-      {
-        id: "upcoming-seogwipo-citrus-2027",
-        title: "새해 제주 감귤·겨울꽃 가족 나들이 축제 (예정)",
-        subtitle: "감귤 수확 체험과 동백·유채 포토존, 아이랑 함께 즐기는 시즌 행사",
-        category: "자연/축제",
-        indoor: false,
-        area: "남원 신례리",
-        startDate: "2027-01-02",
-        endDate: "2027-02-21",
-        hours: "09:00 - 17:30",
-        closedDays: [],
-        price: "어린이(7세) 10,000원 / 성인 12,000원 (24개월 미만 무료)",
-        isFree: false,
-        address: "제주특별자치도 서귀포시 남원읍 신례동로 256",
-        isSeasonal: true,
-        dining: {
-          spot7: "이치카, 낭만화로구이",
-          food7: "이치카 소유라멘·멸치라멘 / 낭만화로구이 흑돼지 구이",
-          cafe7: "휴애리커피샵, 카페 담소요",
-          foodCafe7: "휴애리커피샵 제주 특산차·음료 / 카페 담소요 연못뷰 음료",
-          spot2: "이치카, 팔팔 정육수산 식당",
-          food2: "이치카 멸치라멘·공기밥 / 팔팔 정육수산 식당 가족 정식",
-          cafe2: "휴애리커피샵, 카페 담소요",
-          foodCafe2: "공원에서 바로 쉬는 음료·간식 타임"
-        }
       }
     ];
 
@@ -496,6 +519,27 @@
     let calendarOpen = true;
     let currentModalEvent = null;
     let hourlyWeatherCache = null;
+
+    function normalizeEvent(ev) {
+      const areaLabel = ev.area || "제주";
+      const baseDining = ev.dining || {};
+      return {
+        ...ev,
+        startDate: ev.startDate || "2026-01-01",
+        endDate: ev.endDate || "2027-12-31",
+        closedDays: Array.isArray(ev.closedDays) ? ev.closedDays : [],
+        dining: {
+          spot7: baseDining.spot7 || `${areaLabel} 맛집`,
+          food7: baseDining.food7 || "추천 식사 메뉴",
+          cafe7: baseDining.cafe7 || `${areaLabel} 카페`,
+          foodCafe7: baseDining.foodCafe7 || "추천 음료·디저트",
+          spot2: baseDining.spot2 || `${areaLabel} 가족식당`,
+          food2: baseDining.food2 || "순한 추천 메뉴",
+          cafe2: baseDining.cafe2 || `${areaLabel} 휴식 카페`,
+          foodCafe2: baseDining.foodCafe2 || "편안한 휴식·간식"
+        }
+      };
+    }
 
     function getNaverMapSearchUrl(placeName) {
       const cleanName = String(placeName || "").trim();
@@ -524,30 +568,12 @@
         .join("");
     }
 
-    function getAllEvents() {
-      const customSaved = JSON.parse(localStorage.getItem("jeju_kids_custom_events") || "[]");
-      const syncedSaved = JSON.parse(localStorage.getItem("jeju_kids_synced_events") || "[]");
+    function getPickedEvents() {
+      const saved = JSON.parse(localStorage.getItem("jeju_kids_custom_events") || "[]");
       const map = new Map();
-      [...syncedSaved, ...customSaved, ...BASE_EVENTS].forEach(ev => {
+      saved.forEach(ev => {
         if (ev && ev.id && !map.has(ev.id)) {
-          const areaLabel = ev.area || "제주";
-          const baseDining = ev.dining || {};
-          map.set(ev.id, {
-            ...ev,
-            startDate: ev.startDate || "2026-01-01",
-            endDate: ev.endDate || "2027-12-31",
-            closedDays: Array.isArray(ev.closedDays) ? ev.closedDays : [],
-            dining: {
-              spot7: baseDining.spot7 || `${areaLabel} 맛집`,
-              food7: baseDining.food7 || "추천 식사 메뉴",
-              cafe7: baseDining.cafe7 || `${areaLabel} 카페`,
-              foodCafe7: baseDining.foodCafe7 || "추천 음료·디저트",
-              spot2: baseDining.spot2 || `${areaLabel} 가족식당`,
-              food2: baseDining.food2 || "순한 추천 메뉴",
-              cafe2: baseDining.cafe2 || `${areaLabel} 휴식 카페`,
-              foodCafe2: baseDining.foodCafe2 || "편안한 휴식·간식"
-            }
-          });
+          map.set(ev.id, normalizeEvent(ev));
         }
       });
       return Array.from(map.values());
@@ -555,8 +581,14 @@
 
     function getCandidatePool() {
       const syncedSaved = JSON.parse(localStorage.getItem("jeju_kids_synced_events") || "[]");
-      const pool = [...syncedSaved, ...AI_EXTRA_CANDIDATES, ...BASE_EVENTS];
-      return Array.from(new Map(pool.map(item => [item.id, item])).values());
+      const pool = [...syncedSaved, ...EVENT_CATALOG];
+      const map = new Map();
+      pool.forEach(ev => {
+        if (ev && ev.id && !map.has(ev.id)) {
+          map.set(ev.id, normalizeEvent(ev));
+        }
+      });
+      return Array.from(map.values());
     }
 
     function toDateStr(d) {
@@ -577,18 +609,19 @@
         const data = await res.json();
         if (Array.isArray(data.events) && data.events.length > 0) {
           localStorage.setItem("jeju_kids_synced_events", JSON.stringify(data.events));
-          statusEl.textContent = `자동수집 반영됨 (${data.updatedAt || "최신"} · ${data.events.length}건)`;
-          if (isManual) alert(`최신 제주 행사 ${data.events.length}건을 반영했습니다!`);
+          statusEl.textContent = `후보 동기화됨 (${data.updatedAt || "최신"} · ${data.events.length}건)`;
+          if (isManual) alert(`외부 행사 후보 ${data.events.length}건을 불러왔습니다. 날짜를 눌러 담아보세요!`);
         } else {
-          statusEl.textContent = `기본 데이터 사용 중 (자동수집 0건)`;
-          if (isManual) alert("현재 새로 수집된 외부 행사가 없어 기본 데이터로 유지됩니다.");
+          statusEl.textContent = `기본 후보 사용 중 (신규 0건)`;
+          if (isManual) alert("새로 수집된 외부 행사가 없어 기본 후보로 유지됩니다.");
         }
       } catch (e) {
-        statusEl.textContent = "기본 데이터 사용 중";
-        if (isManual) alert("최신 events.json을 불러오지 못해 기본 데이터로 표시됩니다.");
+        statusEl.textContent = "담은 행사만 아래 표시됩니다";
+        if (isManual) alert("최신 events.json을 불러오지 못해 기본 후보로 표시됩니다.");
       } finally {
         btn.textContent = "🔄 업데이트";
         renderCalendar();
+        runAiSearch(selectedDate, false);
         renderEvents();
       }
     }
@@ -655,6 +688,7 @@
       document.getElementById(activeId).className = "px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-800 text-white transition shrink-0 whitespace-nowrap";
 
       renderCalendar();
+      runAiSearch(mode === "all" ? null : selectedDate, false);
       renderEvents();
     }
 
@@ -688,7 +722,7 @@
       const grid = document.getElementById("calDaysGrid");
       grid.innerHTML = "";
 
-      const events = getAllEvents();
+      const pool = getCandidatePool();
       const selStr = toDateStr(selectedDate);
 
       for (let i = 0; i < firstDay; i++) {
@@ -699,7 +733,7 @@
         const dObj = new Date(viewYear, viewMonth, day);
         const dStr = toDateStr(dObj);
         const isSel = dateMode !== "all" && dStr === selStr;
-        const hasEvent = events.some(ev => isEventAvailableOnDate(ev, dObj));
+        const hasEvent = pool.some(ev => isEventAvailableOnDate(ev, dObj));
         const dow = dObj.getDay();
         const textColor = isSel ? "text-white" : dow === 0 ? "text-rose-500" : dow === 6 ? "text-sky-600" : "text-stone-700";
 
@@ -720,12 +754,8 @@
         document.getElementById(id).className = "px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-orange-50 text-stone-600 border border-orange-100 transition shrink-0 whitespace-nowrap";
       });
       renderCalendar();
+      runAiSearch(selectedDate, false);
       renderEvents();
-
-      const clickedDay = new Date(y, m, d);
-      if (clickedDay > todayStart) {
-        runAiSearch(clickedDay, false);
-      }
     }
 
     function selectCategory(cat) {
@@ -736,6 +766,7 @@
           ? "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shrink-0 whitespace-nowrap"
           : "cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-orange-100 shrink-0 whitespace-nowrap";
       });
+      runAiSearch(dateMode === "all" ? null : selectedDate, false);
       renderEvents();
     }
 
@@ -746,59 +777,58 @@
       const list = document.getElementById("aiCandidateList");
       box.classList.remove("hidden");
 
-      const currentIds = new Set(getAllEvents().map(ev => ev.id));
+      const pickedIds = new Set(getPickedEvents().map(ev => ev.id));
       const pool = getCandidatePool();
 
-      let matches = [];
-      if (targetDateObj) {
-        const dStr = toDateStr(targetDateObj);
-        titleEl.textContent = `✨ ${targetDateObj.getMonth() + 1}월 ${targetDateObj.getDate()}일 예정 행사 자동 검색 결과`;
-        matches = pool.filter(ev => isEventAvailableOnDate(ev, targetDateObj));
-        if (matches.length === 0) {
-          matches = pool.filter(ev => ev.startDate >= dStr).slice(0, 3);
+      let matches = pool.filter(ev => {
+        if (targetDateObj && !isEventAvailableOnDate(ev, targetDateObj)) return false;
+        if (selectedCategory === "실내" && !ev.indoor) return false;
+        if (selectedCategory !== "전체" && selectedCategory !== "실내" && ev.category !== selectedCategory) return false;
+        if (q) {
+          const hay = `${ev.title} ${ev.subtitle || ""} ${ev.address || ""} ${ev.area || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
+        return true;
+      });
+
+      if (matches.length === 0 && targetDateObj && !q && selectedCategory === "전체") {
+        const dStr = toDateStr(targetDateObj);
+        titleEl.textContent = `✨ ${targetDateObj.getMonth() + 1}월 ${targetDateObj.getDate()}일 기준 예정 행사 추천`;
+        matches = pool.filter(ev => ev.startDate >= dStr).slice(0, 3);
+      } else if (targetDateObj) {
+        titleEl.textContent = `✨ ${targetDateObj.getMonth() + 1}월 ${targetDateObj.getDate()}일 행사 후보 (클릭: 담기 / 다시 클릭: 빼기)`;
       } else {
-        titleEl.textContent = "✨ 예정·AI 검색 후보 (선택하면 아래 목록에 추가됩니다)";
-        matches = q
-          ? pool.filter(ev =>
-              ev.title.toLowerCase().includes(q) ||
-              (ev.subtitle || "").toLowerCase().includes(q) ||
-              (ev.address || "").toLowerCase().includes(q)
-            )
-          : pool.filter(ev => ev.startDate > toDateStr(todayStart) || ev.id.startsWith("ai-")).slice(0, 4);
+        titleEl.textContent = "✨ 전체 행사 후보 (클릭: 담기 / 다시 클릭: 빼기)";
       }
 
       if (matches.length === 0) {
-        list.innerHTML = `<p class="text-xs text-stone-600">일치하는 예정 행사가 없습니다. 다른 날짜나 키워드로 검색해 보세요.</p>`;
+        list.innerHTML = `<p class="text-xs text-stone-600">조건에 맞는 행사가 없습니다. 다른 날짜나 키워드를 눌러보세요.</p>`;
         return;
       }
 
       list.innerHTML = matches.map(ev => {
-        const alreadyAdded = currentIds.has(ev.id);
+        const isPicked = pickedIds.has(ev.id);
         return `
-          <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl bg-white border ${isPicked ? "border-emerald-300" : "border-amber-200"} flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-extrabold text-stone-800 truncate">${ev.title}</p>
               <p class="text-[11px] text-stone-500 truncate">${ev.startDate} ~ ${ev.endDate} · ${ev.area}</p>
             </div>
-            <button type="button" onclick='addCandidateToList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
-              class="px-2.5 py-1.5 rounded-lg ${alreadyAdded ? "bg-emerald-600" : "bg-orange-500"} text-white text-[11px] font-bold shrink-0">
-              ${alreadyAdded ? "목록에 있음" : "+ 목록추가"}
+            <button type="button" onclick='toggleCandidateInList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
+              class="px-2.5 py-1.5 rounded-lg ${isPicked ? "bg-rose-500 text-white" : "bg-orange-500 text-white"} text-[11px] font-bold shrink-0">
+              ${isPicked ? "- 빼기" : "+ 담기"}
             </button>
           </div>
         `;
       }).join("");
     }
 
-    function addCandidateToList(ev) {
-      const saved = JSON.parse(localStorage.getItem("jeju_kids_custom_events") || "[]");
-      if (!saved.some(item => item.id === ev.id)) {
-        saved.unshift(ev);
-        localStorage.setItem("jeju_kids_custom_events", JSON.stringify(saved));
-      }
-      document.getElementById("searchInput").value = "";
-      closeAiBox();
-      renderCalendar();
+    function toggleCandidateInList(ev) {
+      const saved = getPickedEvents();
+      const exists = saved.some(item => item.id === ev.id);
+      const next = exists ? saved.filter(item => item.id !== ev.id) : [normalizeEvent(ev), ...saved];
+      localStorage.setItem("jeju_kids_custom_events", JSON.stringify(next));
+      runAiSearch(dateMode === "all" ? null : selectedDate, false);
       renderEvents();
     }
 
@@ -808,8 +838,7 @@
 
     function resetCustomEvents() {
       localStorage.removeItem("jeju_kids_custom_events");
-      localStorage.removeItem("jeju_kids_synced_events");
-      renderCalendar();
+      runAiSearch(dateMode === "all" ? null : selectedDate, false);
       renderEvents();
     }
 
@@ -825,11 +854,10 @@
 
       document.getElementById("dateBasisBadge").textContent =
         dateMode === "all"
-          ? "전체 운영 일정 기준"
-          : `${selectedDate.getMonth() + 1}월 ${selectedDate.getDate()}일(${dayNames[selectedDate.getDay()]}) 운영 기준`;
+          ? "담은 행사 전체"
+          : `${selectedDate.getMonth() + 1}월 ${selectedDate.getDate()}일(${dayNames[selectedDate.getDay()]}) 기준`;
 
-      let list = getAllEvents().filter(ev => {
-        if (dateMode !== "all" && !isEventAvailableOnDate(ev, selectedDate)) return false;
+      let list = getPickedEvents().filter(ev => {
         if (selectedCategory === "실내" && !ev.indoor) return false;
         if (selectedCategory !== "전체" && selectedCategory !== "실내" && ev.category !== selectedCategory) return false;
         if (keyword) {
@@ -841,14 +869,14 @@
 
       list.sort((a, b) => (b.isSeasonal ? 1 : 0) - (a.isSeasonal ? 1 : 0));
 
-      document.getElementById("eventCountLabel").textContent = `추천 행사 ${list.length}건`;
+      document.getElementById("eventCountLabel").textContent = `담은 행사 ${list.length}건`;
       const container = document.getElementById("eventList");
 
       if (list.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center border border-orange-100 card-shadow">
-            <p class="text-sm font-bold text-stone-700">선택한 날짜·조건에 운영하는 행사가 없습니다.</p>
-            <p class="text-xs text-stone-400 mt-1">다른 날짜를 선택하거나 '전체 일정'을 눌러 확인해 보세요.</p>
+          <div class="bg-white rounded-3xl p-6 text-center border border-orange-100 card-shadow">
+            <p class="text-sm font-bold text-stone-700">아직 아래에 담은 행사가 없습니다.</p>
+            <p class="text-xs text-stone-400 mt-1">달력에서 날짜를 누른 뒤 위 후보에서 <b>+ 담기</b>를 눌러 코스를 만들어 보세요.</p>
           </div>`;
         return;
       }
@@ -873,7 +901,13 @@
                 ${badgeIndoor}
                 ${badgeSeasonal}
               </div>
-              <span class="text-[11px] font-semibold text-stone-400 shrink-0">${ev.area || "제주"}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] font-semibold text-stone-400">${ev.area || "제주"}</span>
+                <button type="button" onclick='event.stopPropagation(); toggleCandidateInList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
+                  class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
+                  빼기
+                </button>
+              </div>
             </div>
 
             <h2 class="text-[15px] font-extrabold text-stone-900 leading-snug">${ev.title}</h2>
@@ -1042,6 +1076,7 @@
 
     fetchJejuWeather();
     renderCalendar();
+    runAiSearch(selectedDate, false);
     renderEvents();
     syncLatestEvents(false);
   </script>
