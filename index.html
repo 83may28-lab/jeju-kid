@@ -67,9 +67,9 @@
             oninput="renderEvents()"
             class="w-full pl-8 pr-3 py-2.5 rounded-2xl bg-orange-50/60 border border-orange-100 text-xs font-medium text-stone-700 placeholder-stone-400 focus:outline-none focus:border-orange-400" />
         </div>
-        <button type="button" onclick="runAiSearch()"
+        <button type="button" onclick="runAiSearch(null, true)"
           class="px-3 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0 whitespace-nowrap">
-          ✨ AI 찾기
+          ✨ 예정·AI 찾기
         </button>
         <button id="syncBtn" type="button" onclick="syncLatestEvents(true)"
           class="px-2.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold active:scale-95 transition shrink-0 whitespace-nowrap"
@@ -85,7 +85,7 @@
 
       <div id="aiCandidateBox" class="hidden mt-3 p-3 rounded-2xl bg-amber-50/90 border border-amber-200">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-amber-900">✨ AI 검색 후보 (선택하면 아래 목록에 추가됩니다)</span>
+          <span id="aiCandidateTitle" class="text-xs font-bold text-amber-900">✨ 예정·AI 검색 후보 (선택하면 아래 목록에 추가됩니다)</span>
           <button type="button" onclick="closeAiBox()" class="text-xs text-stone-400 hover:text-stone-700">닫기 ✕</button>
         </div>
         <div id="aiCandidateList" class="space-y-2"></div>
@@ -430,11 +430,64 @@
           cafe2: "섬타르, 제주 우무 제주 시내점",
           foodCafe2: "섬타르 디저트·음료 / 우무 푸딩·간식"
         }
+      },
+      {
+        id: "upcoming-winter-science-2026",
+        title: "겨울방학 키즈 로봇·코딩 & 빛 과학 특별전 (예정)",
+        subtitle: "7살 아이 손으로 조립하는 로봇 체험과 실내 빛 과학 놀이터",
+        category: "체험/과학",
+        indoor: true,
+        area: "제주시 오등·아라",
+        startDate: "2026-12-19",
+        endDate: "2027-02-28",
+        hours: "10:00 - 18:00",
+        closedDays: [],
+        price: "어린이(7세) 9,000원 / 성인 12,000원 (24개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 제주시 선돌목동길 60",
+        isSeasonal: true,
+        dining: {
+          spot7: "숙성도 노형본관, 마므레 제주공항본점",
+          food7: "숙성도 흑돼지 구이 / 마므레 훈연 흑돼지·바비큐",
+          cafe7: "커피템플, 푸아루",
+          foodCafe7: "커피템플 탠저린 라떼 / 푸아루 파운드·디저트",
+          spot2: "마므레 제주공항본점, 숙성도 노형본관",
+          food2: "마므레 가족 외식 메뉴 / 숙성도 구이·사이드",
+          cafe2: "커피템플, 키에키 커피 스탠드",
+          foodCafe2: "커피템플 음료·휴식 / 키에키 커피 스탠드 파운드·샌드"
+        }
+      },
+      {
+        id: "upcoming-seogwipo-citrus-2027",
+        title: "새해 제주 감귤·겨울꽃 가족 나들이 축제 (예정)",
+        subtitle: "감귤 수확 체험과 동백·유채 포토존, 아이랑 함께 즐기는 시즌 행사",
+        category: "자연/축제",
+        indoor: false,
+        area: "남원 신례리",
+        startDate: "2027-01-02",
+        endDate: "2027-02-21",
+        hours: "09:00 - 17:30",
+        closedDays: [],
+        price: "어린이(7세) 10,000원 / 성인 12,000원 (24개월 미만 무료)",
+        isFree: false,
+        address: "제주특별자치도 서귀포시 남원읍 신례동로 256",
+        isSeasonal: true,
+        dining: {
+          spot7: "이치카, 낭만화로구이",
+          food7: "이치카 소유라멘·멸치라멘 / 낭만화로구이 흑돼지 구이",
+          cafe7: "휴애리커피샵, 카페 담소요",
+          foodCafe7: "휴애리커피샵 제주 특산차·음료 / 카페 담소요 연못뷰 음료",
+          spot2: "이치카, 팔팔 정육수산 식당",
+          food2: "이치카 멸치라멘·공기밥 / 팔팔 정육수산 식당 가족 정식",
+          cafe2: "휴애리커피샵, 카페 담소요",
+          foodCafe2: "공원에서 바로 쉬는 음료·간식 타임"
+        }
       }
     ];
 
     const now = new Date();
-    let selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let selectedDate = new Date(todayStart);
     let viewYear = selectedDate.getFullYear();
     let viewMonth = selectedDate.getMonth();
     let dateMode = "today";
@@ -498,6 +551,12 @@
         }
       });
       return Array.from(map.values());
+    }
+
+    function getCandidatePool() {
+      const syncedSaved = JSON.parse(localStorage.getItem("jeju_kids_synced_events") || "[]");
+      const pool = [...syncedSaved, ...AI_EXTRA_CANDIDATES, ...BASE_EVENTS];
+      return Array.from(new Map(pool.map(item => [item.id, item])).values());
     }
 
     function toDateStr(d) {
@@ -662,6 +721,11 @@
       });
       renderCalendar();
       renderEvents();
+
+      const clickedDay = new Date(y, m, d);
+      if (clickedDay > todayStart) {
+        runAiSearch(clickedDay, false);
+      }
     }
 
     function selectCategory(cat) {
@@ -675,39 +739,55 @@
       renderEvents();
     }
 
-    function runAiSearch() {
+    function runAiSearch(targetDateObj = null, isManualButton = false) {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const box = document.getElementById("aiCandidateBox");
+      const titleEl = document.getElementById("aiCandidateTitle");
       const list = document.getElementById("aiCandidateList");
       box.classList.remove("hidden");
 
-      const pool = [...AI_EXTRA_CANDIDATES, ...getAllEvents()];
-      const unique = Array.from(new Map(pool.map(item => [item.id, item])).values());
-      const matches = q
-        ? unique.filter(ev =>
-            ev.title.toLowerCase().includes(q) ||
-            (ev.subtitle || "").toLowerCase().includes(q) ||
-            (ev.address || "").toLowerCase().includes(q)
-          )
-        : AI_EXTRA_CANDIDATES;
+      const currentIds = new Set(getAllEvents().map(ev => ev.id));
+      const pool = getCandidatePool();
+
+      let matches = [];
+      if (targetDateObj) {
+        const dStr = toDateStr(targetDateObj);
+        titleEl.textContent = `✨ ${targetDateObj.getMonth() + 1}월 ${targetDateObj.getDate()}일 예정 행사 자동 검색 결과`;
+        matches = pool.filter(ev => isEventAvailableOnDate(ev, targetDateObj));
+        if (matches.length === 0) {
+          matches = pool.filter(ev => ev.startDate >= dStr).slice(0, 3);
+        }
+      } else {
+        titleEl.textContent = "✨ 예정·AI 검색 후보 (선택하면 아래 목록에 추가됩니다)";
+        matches = q
+          ? pool.filter(ev =>
+              ev.title.toLowerCase().includes(q) ||
+              (ev.subtitle || "").toLowerCase().includes(q) ||
+              (ev.address || "").toLowerCase().includes(q)
+            )
+          : pool.filter(ev => ev.startDate > toDateStr(todayStart) || ev.id.startsWith("ai-")).slice(0, 4);
+      }
 
       if (matches.length === 0) {
-        list.innerHTML = `<p class="text-xs text-stone-600">일치하는 후보가 없습니다. 다른 키워드(예: 지브리, 빛의 벙커, 노형)로 검색해 보세요.</p>`;
+        list.innerHTML = `<p class="text-xs text-stone-600">일치하는 예정 행사가 없습니다. 다른 날짜나 키워드로 검색해 보세요.</p>`;
         return;
       }
 
-      list.innerHTML = matches.map(ev => `
-        <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs font-extrabold text-stone-800 truncate">${ev.title}</p>
-            <p class="text-[11px] text-stone-500 truncate">${ev.startDate} ~ ${ev.endDate} · ${ev.area}</p>
+      list.innerHTML = matches.map(ev => {
+        const alreadyAdded = currentIds.has(ev.id);
+        return `
+          <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-stone-800 truncate">${ev.title}</p>
+              <p class="text-[11px] text-stone-500 truncate">${ev.startDate} ~ ${ev.endDate} · ${ev.area}</p>
+            </div>
+            <button type="button" onclick='addCandidateToList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
+              class="px-2.5 py-1.5 rounded-lg ${alreadyAdded ? "bg-emerald-600" : "bg-orange-500"} text-white text-[11px] font-bold shrink-0">
+              ${alreadyAdded ? "목록에 있음" : "+ 목록추가"}
+            </button>
           </div>
-          <button type="button" onclick='addCandidateToList(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
-            class="px-2.5 py-1.5 rounded-lg bg-orange-500 text-white text-[11px] font-bold shrink-0">
-            + 목록추가
-          </button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addCandidateToList(ev) {
